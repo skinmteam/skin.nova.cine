@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+  <defaultcontrol>900</defaultcontrol>
+  <controls>
+    <control type="image">
+      <left>0</left><top>0</top><width>1920</width><height>1080</height>
+      <texture>special://skin/media/background.png</texture><colordiffuse>FF101018</colordiffuse>
+    </control>
+    <control type="label">
+      <left>92</left><top>54</top><width>500</width><height>72</height>
+      <label>NOVA</label><font>font36</font><textcolor>FF6D35D4</textcolor>
+    </control>
+    <control type="group">
+      <left>92</left><top>170</top>
+      <controls>
+        <control type="label">
+          <left>0</left><top>0</top><width>850</width><height>70</height>
+          <label>Seu entretenimento. Do seu jeito.</label><font>font30</font><textcolor>FFF5F5FA</textcolor>
+        </control>
+        <control type="label">
+          <left>0</left><top>82</top><width>900</width><height>90</height>
+          <label>Filmes, séries e favoritos em uma experiência organizada e personalizável.</label>
+          <font>font18</font><textcolor>FFA7A7B8</textcolor><wrap>true</wrap>
+        </control>
+      </controls>
+    </control>
+    <control type="button" id="900">
+      <left>92</left><top>360</top><width>300</width><height>68</height>
+      <label>Explorar biblioteca</label><font>font20</font>
+      <textcolor>FFFFFFFF</textcolor><focusedcolor>FFFFFFFF</focusedcolor>
+      <texturefocus>-</texturefocus><texturenofocus>-</texturenofocus>
+      <onclick>ActivateWindow(Videos)</onclick>
+    </control>
+    <control type="label">
+      <left>92</left><top>1000</top><width>1200</width><height>40</height>
+      <label>PROTÓTIPO NOVA • Interface em desenvolvimento</label>
+      <font>font14</font><textcolor>FF77778A</textcolor>
+    </control>
+  </controls>
+</window>
