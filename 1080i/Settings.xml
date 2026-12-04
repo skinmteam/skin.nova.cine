@@ -1,10 +1,15 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <window id="11102">
-  <defaultcontrol>9000</defaultcontrol>
+  <defaultcontrol>900</defaultcontrol>
   <controls>
     <include>NovaBackdrop</include><include>NovaHeader</include>
-    <control type="label"><left>100</left><top>170</top><width>1200</width><height>90</height><label>NOVA  /  PERSONALIZAR</label><font>font54</font><textcolor>FFFFFFFF</textcolor></control>
-    <control type="label"><left>105</left><top>300</top><width>1500</width><height>120</height><label>Seu espaço de cinema está em evolução.\nAs opções de aparência e módulos serão adicionadas nas próximas versões.</label><font>font22</font><textcolor>FFD0D8E4</textcolor><wrap>true</wrap></control>
-    <control type="button" id="9000"><left>105</left><top>480</top><width>260</width><height>62</height><label>VOLTAR</label><font>font18</font><onup>9000</onup><onclick>Back</onclick></control>
+    <control type="label"><left>100</left><top>165</top><width>1200</width><height>80</height><label>NOVA  /  CENTRAL DE CONFIGURAÇÃO</label><font>font38</font><textcolor>FFFFFFFF</textcolor></control>
+    <control type="label"><left>105</left><top>250</top><width>1500</width><height>45</height><label>ATALHOS PARA AS CONFIGURAÇÕES NATIVAS DO KODI</label><font>font16</font><textcolor>FF66E6D5</textcolor></control>
+    <control type="button" id="900"><left>105</left><top>330</top><width>560</width><height>66</height><label>INTERFACE E APARÊNCIA</label><font>font22</font><onright>901</onright><onclick>ActivateWindow(Settings)</onclick></control>
+    <control type="button" id="901"><left>700</left><top>330</top><width>560</width><height>66</height><label>GERENCIAR ADD-ONS</label><font>font22</font><onleft>900</onleft><ondown>902</ondown><onclick>ActivateWindow(AddonBrowser)</onclick></control>
+    <control type="button" id="902"><left>105</left><top>420</top><width>560</width><height>66</height><label>CONFIGURAÇÕES DO SISTEMA</label><font>font22</font><onup>900</onup><onright>903</onright><onclick>ActivateWindow(Settings)</onclick></control>
+    <control type="button" id="903"><left>700</left><top>420</top><width>560</width><height>66</height><label>BIBLIOTECA DE VÍDEOS</label><font>font22</font><onleft>902</onleft><onclick>ActivateWindow(Videos)</onclick></control>
+    <control type="label"><left>105</left><top>550</top><width>1450</width><height>110</height><label>Os controles de skin e reprodução são administrados pelo Kodi. Esta central reúne os caminhos disponíveis e não altera opções do sistema sem sua confirmação.</label><font>font18</font><textcolor>FFB9C4D3</textcolor><wrap>true</wrap></control>
+    <control type="button" id="904"><left>105</left><top>700</top><width>250</width><height>58</height><label>VOLTAR</label><font>font18</font><onup>902</onup><onclick>Back</onclick></control>
   </controls>
 </window>
