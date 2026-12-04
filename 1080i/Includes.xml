@@ -1,1 +1,20 @@
-<?xml version="1.0" encoding="UTF-8"?><includes><include name="NovaBackdrop"><control type="image"><left>0</left><top>0</top><width>1920</width><height>1080</height><texture>special://skin/media/background.png</texture></control></include><include name="NovaTop"><control type="image"><left>0</left><top>0</top><width>1920</width><height>125</height><texture>white.png</texture><colordiffuse>DD070914</colordiffuse></control></include><include name="NovaButton"><control type="button"><height>54</height><font>font18</font><textcolor>FFBFC1D2</textcolor><focusedcolor>FFFFFFFF</focusedcolor><texturefocus>white.png</texturefocus><colordiffuse>FF783CE0</colordiffuse><texturenofocus>-</texturenofocus><onleft>100</onleft></control></include><include name="NovaSection"><control type="label"><font>font28</font><textcolor>FFF5F4FA</textcolor></control></include></includes>
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<includes>
+  <include name="NovaBackdrop">
+    <control type="image"><left>0</left><top>0</top><width>1920</width><height>1080</height><texture>special://skin/media/background.png</texture><aspectratio>scale</aspectratio></control>
+    <control type="image"><left>0</left><top>0</top><width>1920</width><height>1080</height><texture>special://skin/media/vignette.png</texture><aspectratio>scale</aspectratio></control>
+  </include>
+  <include name="NovaHeader">
+    <control type="image"><left>0</left><top>0</top><width>1920</width><height>142</height><texture>white.png</texture><colordiffuse>CC080B14</colordiffuse></control>
+    <control type="label"><left>82</left><top>35</top><width>230</width><height>60</height><label>N O V A</label><font>font38</font><textcolor>FF66E6D5</textcolor></control>
+  </include>
+  <include name="NovaPoster">
+    <control type="image"><left>0</left><top>0</top><width>224</width><height>326</height><texture>$INFO[ListItem.Art(poster)]</texture><aspectratio>keep</aspectratio><bordertexture border="5">white.png</bordertexture><bordersize>2</bordersize></control>
+    <control type="label"><left>0</left><top>334</top><width>224</width><height>54</height><label>$INFO[ListItem.Label]</label><font>font16</font><textcolor>FFF1F4FA</textcolor><wrap>true</wrap></control>
+  </include>
+  <include name="NovaWide">
+    <control type="image"><left>0</left><top>0</top><width>340</width><height>192</height><texture>$INFO[ListItem.Art(fanart)]</texture><aspectratio>scale</aspectratio><bordertexture border="4">white.png</bordertexture><bordersize>2</bordersize></control>
+    <control type="label"><left>8</left><top>198</top><width>326</width><height>48</height><label>$INFO[ListItem.Label]</label><font>font16</font><textcolor>FFF1F4FA</textcolor><wrap>true</wrap></control>
+  </include>
+  <include name="NovaSectionTitle"><control type="label"><font>font28</font><textcolor>FFF5F6FA</textcolor><shadowcolor>88000000</shadowcolor></control></include>
+</includes>
