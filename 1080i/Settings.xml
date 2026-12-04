@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<window><controls><include>NovaBackdrop</include><include>NovaHeader</include>
-  <control type="label"><left>100</left><top>170</top><width>1200</width><height>90</height><label>NOVA  /  PERSONALIZAR</label><font>font54</font><textcolor>FFFFFFFF</textcolor></control>
-  <control type="label"><left>105</left><top>300</top><width>1500</width><height>120</height><label>Seu espaço de cinema está em evolução.\nNesta versão: navegação e hubs base. Próximas etapas: escolhas de cor, módulos da home, densidade dos cards e opções de desempenho.</label><font>font22</font><textcolor>FFD0D8E4</textcolor><wrap>true</wrap></control>
-  <control type="button" id="9000"><left>105</left><top>480</top><width>260</width><height>62</height><label>VOLTAR</label><font>font18</font><onclick>Back</onclick></control>
-</controls></window>
+<window id="11102">
+  <defaultcontrol>9000</defaultcontrol>
+  <controls>
+    <include>NovaBackdrop</include><include>NovaHeader</include>
+    <control type="label"><left>100</left><top>170</top><width>1200</width><height>90</height><label>NOVA  /  PERSONALIZAR</label><font>font54</font><textcolor>FFFFFFFF</textcolor></control>
+    <control type="label"><left>105</left><top>300</top><width>1500</width><height>120</height><label>Seu espaço de cinema está em evolução.\nAs opções de aparência e módulos serão adicionadas nas próximas versões.</label><font>font22</font><textcolor>FFD0D8E4</textcolor><wrap>true</wrap></control>
+    <control type="button" id="9000"><left>105</left><top>480</top><width>260</width><height>62</height><label>VOLTAR</label><font>font18</font><onup>9000</onup><onclick>Back</onclick></control>
+  </controls>
+</window>

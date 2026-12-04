@@ -1,2 +1,11 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<window><defaultcontrol>50</defaultcontrol><controls><include>NovaBackdrop</include><include>NovaHeader</include><control type="label"><left>100</left><top>165</top><width>1000</width><height>80</height><label>SÉRIES</label><font>font54</font><textcolor>FFFFFFFF</textcolor></control><control type="label"><left>105</left><top>250</top><width>900</width><height>45</height><label>HISTÓRIAS PARA MARATONAR</label><font>font16</font><textcolor>FF66E6D5</textcolor></control><control type="list" id="50"><left>90</left><top>325</top><width>1750</width><height>650</height><orientation>horizontal</orientation><itemlayout height="600" width="260"><include>NovaPoster</include></itemlayout><focusedlayout height="620" width="275"><include>NovaPoster</include></focusedlayout><content>videodb://tvshows/titles/</content></control></controls></window>
+<window id="11101">
+  <defaultcontrol>50</defaultcontrol>
+  <controls>
+    <include>NovaBackdrop</include><include>NovaHeader</include>
+    <control type="label"><left>100</left><top>165</top><width>1000</width><height>80</height><label>SÉRIES</label><font>font54</font><textcolor>FFFFFFFF</textcolor></control>
+    <control type="label"><left>105</left><top>250</top><width>900</width><height>45</height><label>HISTÓRIAS PARA MARATONAR</label><font>font16</font><textcolor>FF66E6D5</textcolor></control>
+    <control type="list" id="50"><left>90</left><top>325</top><width>1750</width><height>650</height><orientation>horizontal</orientation><onup>900</onup><itemlayout height="600" width="260"><include>NovaPoster</include></itemlayout><focusedlayout height="620" width="275"><include>NovaPoster</include></focusedlayout><content>videodb://tvshows/titles/</content></control>
+    <control type="button" id="900"><left>95</left><top>990</top><width>180</width><height>52</height><label>VOLTAR</label><font>font16</font><onup>50</onup><onclick>Back</onclick></control>
+  </controls>
+</window>
