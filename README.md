@@ -1,43 +1,37 @@
 # NOVA Skin para Kodi · 0.3.0
 
-NOVA é uma skin original para Kodi, com interface de televisão e navegação por controle remoto.
+NOVA é uma skin independente para Kodi, com interface de televisão e navegação por controle remoto.
 
-## Instalar pelo repositório NOVA
+## Tudo hospedado em um só lugar
 
-**URL da pasta inicial (a pasta deve exibir repository.nova-1.0.0.zip):**
+Os arquivos de instalação, o catálogo e os pacotes ficam no próprio repositório público do GitHub. Não é necessário ativar GitHub Pages nem contratar outra hospedagem.
 
-https://skinmteam.github.io/skin.nova.cine/repository.nova/
+## Instalar ou corrigir o NOVA Repository
 
-O pacote inicial também fica versionado dentro da pasta repository.nova/ no GitHub. O repositório online do Kodi usa a estrutura omega/addons.xml, omega/addons.xml.md5 e omega/<id>/<id>-<versão>.zip.
+**Pacote inicial atualizado (versão 1.0.1):**
 
-1. No GitHub, abra Settings → Pages do repositório skin.nova.cine.
-2. Em Build and deployment → Source, selecione GitHub Actions e salve. Sem habilitar o Pages, o workflow gera e valida os ZIPs, mas o endereço skinmteam.github.io não publica a pasta para a TV.
-3. Confirme que o workflow Build and publish NOVA Kodi repository terminou com sucesso, inclusive a etapa Deploy NOVA Kodi repository to GitHub Pages.
-4. No Kodi, habilite Configurações → Sistema → Add-ons → Fontes desconhecidas.
-5. Em Add-ons → Instalar de um arquivo ZIP, adicione como fonte a URL acima, abra repository.nova e selecione repository.nova-1.0.0.zip.
-6. Depois, entre em Add-ons → Instalar do repositório → NOVA Repository e instale NOVA na categoria de skins.
+https://raw.githubusercontent.com/skinmteam/skin.nova.cine/main/repository.nova/repository.nova-1.0.1.zip
 
-## O que precisa aparecer na TV
+1. Baixe o ZIP acima no aparelho que será usado para instalar o Kodi, ou transfira-o para a TV por USB/rede.
+2. No Kodi, habilite Configurações → Sistema → Add-ons → Fontes desconhecidas.
+3. Abra Add-ons → Instalar de um arquivo ZIP e selecione `repository.nova-1.0.1.zip`.
+4. Depois, entre em Add-ons → Instalar do repositório → NOVA Repository e instale a skin NOVA na categoria Aparência.
 
-Ao abrir a pasta repository.nova/, o navegador do Kodi deve listar:
-- repository.nova-1.0.0.zip
-- repository.nova-1.0.0.zip.md5
+**Importante para quem instalou a versão 1.0.0:** ela apontava para um endereço do GitHub Pages que não estava ativo. Instale o ZIP 1.0.1 acima para substituir o endereço antigo.
 
-Depois de instalar esse ZIP inicial, o repositório busca o catálogo e os pacotes na pasta omega/:
-- omega/addons.xml
-- omega/addons.xml.md5
-- omega/repository.nova/repository.nova-1.0.0.zip
-- omega/skin.nova/skin.nova-0.3.0.zip
+## Endereços usados pelo Kodi
 
-## Download direto de emergência
+O repositório lê o catálogo e os pacotes diretamente do GitHub:
 
-https://github.com/skinmteam/skin.nova.cine/raw/refs/heads/main/repository.nova/repository.nova-1.0.0.zip
+- `https://raw.githubusercontent.com/skinmteam/skin.nova.cine/main/omega/addons.xml`
+- `https://raw.githubusercontent.com/skinmteam/skin.nova.cine/main/omega/addons.xml.md5`
+- `https://raw.githubusercontent.com/skinmteam/skin.nova.cine/main/omega/`
 
-Use o download direto somente se o navegador do Kodi não listar a pasta. Para a instalação pelo catálogo e as atualizações automáticas, o GitHub Pages precisa estar ativo.
+A pasta `omega/` contém o catálogo, o repositório e o ZIP versionado da skin. O workflow gera e valida os arquivos e publica as alterações no mesmo repositório GitHub.
 
 ## Compatibilidade e testes
 
-A skin declara dependência xbmc.gui 5.17.0. A compatibilidade final deve ser testada na versão do Kodi instalada na TV. O workflow valida XML, estrutura dos ZIPs, catálogo e checksums; isso não substitui um teste de instalação e navegação em um dispositivo Kodi real.
+A skin declara dependência `xbmc.gui 5.17.0`. O workflow valida XML, estrutura dos ZIPs, catálogo e checksums; isso não substitui um teste de instalação e navegação em uma TV com Kodi.
 
 ## Licença
 

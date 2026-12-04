@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the NOVA Kodi add-on repository and its bootstrap directory."""
+"""Build the NOVA Kodi repository directly inside the GitHub repository."""
 from pathlib import Path
 import hashlib
 import shutil
@@ -8,17 +8,21 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "dist"
-SITE = ROOT / "site"
+OMEGA = ROOT / "omega"
 REPO_ID = "repository.nova"
-REPO_VERSION = "1.0.0"
-BASE_URL = "https://skinmteam.github.io/skin.nova.cine"
 
-DIST.mkdir(exist_ok=True)
 repo_source = ROOT / REPO_ID
 repo_source.mkdir(parents=True, exist_ok=True)
-if SITE.exists():
-    shutil.rmtree(SITE)
-SITE.mkdir(parents=True, exist_ok=True)
+repo_xml = repo_source / "addon.xml"
+repo_root = ET.parse(repo_xml).getroot()
+if repo_root.attrib.get("id") != REPO_ID:
+    raise SystemExit(f"Repository manifest must use id {REPO_ID}")
+REPO_VERSION = repo_root.attrib["version"]
+
+DIST.mkdir(exist_ok=True)
+if OMEGA.exists():
+    shutil.rmtree(OMEGA)
+OMEGA.mkdir(parents=True, exist_ok=True)
 
 
 def md5_file(path: Path) -> str:
@@ -42,8 +46,7 @@ def zip_addon(addon_id: str, source_files: list[tuple[Path, str]], destination: 
             archive.write(source, (Path(addon_id) / relative).as_posix())
 
 
-# 1) Create the repository bootstrap ZIP (the first ZIP installed in Kodi).
-repo_xml = repo_source / "addon.xml"
+# 1) Create the bootstrap ZIP used for the first installation in Kodi.
 repo_zip = DIST / f"{REPO_ID}-{REPO_VERSION}.zip"
 repo_sources = [
     (repo_xml, "addon.xml"),
@@ -53,8 +56,7 @@ repo_sources = [
 zip_addon(REPO_ID, repo_sources, repo_zip)
 repo_zip_md5 = write_md5(repo_zip)
 
-# Keep a copy inside the public bootstrap folder, matching the working Bingie layout.
-# This makes the ZIP visible when the user opens /repository.nova/ in Kodi.
+# Keep the bootstrap ZIP beside its manifest in the repository folder.
 shutil.copy2(repo_zip, repo_source / repo_zip.name)
 shutil.copy2(repo_zip_md5, repo_source / (repo_zip.name + ".md5"))
 
@@ -68,46 +70,25 @@ if not skin_zip.is_file():
     raise SystemExit(f"Missing skin package: {skin_zip}")
 write_md5(skin_zip)
 
-# 3) Create the master feed with both the repository add-on and the skin.
-repo_root = ET.parse(repo_xml).getroot()
+# 3) Build Kodi's add-on catalog.
 feed = ET.Element("addons")
 feed.append(repo_root)
 feed.append(skin_root)
 ET.indent(feed, space="  ")
 feed_bytes = ET.tostring(feed, encoding="UTF-8", xml_declaration=True)
+
 (DIST / "addons.xml").write_bytes(feed_bytes)
-(DIST / "addons.xml.md5").write_text(hashlib.md5(feed_bytes).hexdigest(), encoding="ascii")
-
-# 4) Create the bootstrap folder shown by Kodi's file browser.
-bootstrap_dir = SITE / REPO_ID
-bootstrap_dir.mkdir(parents=True, exist_ok=True)
-shutil.copy2(repo_zip, bootstrap_dir / repo_zip.name)
-shutil.copy2(repo_zip_md5, bootstrap_dir / (repo_zip.name + ".md5"))
-shutil.copy2(repo_source / "index.html", bootstrap_dir / "index.html")
-shutil.copy2(repo_xml, bootstrap_dir / "addon.xml")
-shutil.copy2(ROOT / "icon.png", bootstrap_dir / "icon.png")
-shutil.copy2(ROOT / "fanart.jpg", bootstrap_dir / "fanart.jpg")
-
-# Landing page for users who open the repository root.
-(SITE / "index.html").write_text(
-    '<!doctype html><html lang="pt-BR"><meta charset="utf-8">'
-    '<title>NOVA Kodi Repository</title><body><h1>NOVA Kodi Repository</h1>'
-    '<p>Abra esta pasta no Kodi para instalar o repositório:</p>'
-    f'<code>{BASE_URL}/{REPO_ID}/</code>'
-    f'<p><a href="{REPO_ID}/">Abrir pasta repository.nova</a></p></body></html>',
-    encoding="utf-8"
+(DIST / "addons.xml.md5").write_text(
+    hashlib.md5(feed_bytes).hexdigest(), encoding="ascii"
 )
-(SITE / ".nojekyll").write_text("", encoding="ascii")
-
-# 5) Build Kodi's online repository layout.
-omega = SITE / "omega"
-omega.mkdir(parents=True, exist_ok=True)
-shutil.copy2(DIST / "addons.xml", omega / "addons.xml")
-shutil.copy2(DIST / "addons.xml.md5", omega / "addons.xml.md5")
+(OMEGA / "addons.xml").write_bytes(feed_bytes)
+(OMEGA / "addons.xml.md5").write_text(
+    hashlib.md5(feed_bytes).hexdigest(), encoding="ascii"
+)
 
 
 def publish_addon(addon_id: str, addon_xml: Path, package: Path, version: str) -> None:
-    target = omega / addon_id
+    target = OMEGA / addon_id
     target.mkdir(parents=True, exist_ok=True)
     shutil.copy2(addon_xml, target / "addon.xml")
     shutil.copy2(ROOT / "icon.png", target / "icon.png")
@@ -122,10 +103,10 @@ def publish_addon(addon_id: str, addon_xml: Path, package: Path, version: str) -
     write_md5(published_zip)
 
 
+# Kodi's repository feed and downloadable packages are all committed under omega/.
 publish_addon(REPO_ID, repo_xml, repo_zip, REPO_VERSION)
 publish_addon(skin_id, skin_xml_path, skin_zip, skin_version)
 
-print(f"Built NOVA repository site at {SITE}")
+print(f"Built NOVA feed at {OMEGA}")
 print(f"Bootstrap ZIP: {repo_source / repo_zip.name}")
-print(f"Bootstrap site folder: {bootstrap_dir}")
-print(f"Feed: {omega / 'addons.xml'}")
+print(f"Feed: {OMEGA / 'addons.xml'}")
