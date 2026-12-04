@@ -1,0 +1,46 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<addons>
+  <addon id="repository.nova" name="NOVA Repository" version="1.0.1" provider-name="skinmteam">
+    <extension point="xbmc.addon.repository" name="NOVA Repository">
+      <requires>
+        <import addon="xbmc.addon" version="12.0.0" />
+      </requires>
+      <dir minversion="20.9.1">
+        <info compressed="false">https://raw.githubusercontent.com/skinmteam/skin.nova.cine/main/omega/addons.xml</info>
+        <checksum>https://raw.githubusercontent.com/skinmteam/skin.nova.cine/main/omega/addons.xml.md5</checksum>
+        <datadir zip="true">https://raw.githubusercontent.com/skinmteam/skin.nova.cine/main/omega/</datadir>
+        <hashes>false</hashes>
+      </dir>
+    </extension>
+    <extension point="xbmc.addon.metadata">
+      <summary lang="pt_BR">Repositório oficial da skin NOVA</summary>
+      <description lang="pt_BR">Canal de distribuição e atualização da interface NOVA para Kodi, hospedado diretamente no GitHub.</description>
+      <platform>all</platform>
+      <license>MIT</license>
+      <website>https://github.com/skinmteam/skin.nova.cine</website>
+      <source>https://github.com/skinmteam/skin.nova.cine</source>
+      <assets>
+        <icon>icon.png</icon>
+        <fanart>fanart.jpg</fanart>
+      </assets>
+    </extension>
+  </addon>
+  <addon id="skin.nova" name="NOVA" version="0.3.0" provider-name="NOVA Community">
+    <requires>
+      <import addon="xbmc.gui" version="5.17.0" />
+    </requires>
+    <extension point="xbmc.gui.skin" default="1080i" />
+    <extension point="xbmc.addon.metadata">
+      <summary lang="pt_BR">NOVA — interface cinematográfica para Kodi</summary>
+      <description lang="pt_BR">Skin de sala de estar com destaque, hubs de filmes e séries, fileiras de biblioteca e navegação otimizada para controle remoto. Projeto independente em desenvolvimento.</description>
+      <platform>all</platform>
+      <license>MIT</license>
+      <assets>
+        <icon>icon.png</icon>
+        <fanart>fanart.jpg</fanart>
+      </assets>
+      <website>https://github.com/skinmteam/skin.nova.cine</website>
+      <source>https://github.com/skinmteam/skin.nova.cine</source>
+    </extension>
+  </addon>
+</addons>

@@ -1,0 +1,9 @@
+NOVA 0.3.0
+- Reformulação da direção da home: hero de conteúdo, navegação TV e hubs de biblioteca.
+- Fileiras de continuar assistindo, filmes recém-adicionados e episódios recentes.
+- Página de navegação com layout poster/wide e informações auxiliares.
+- Documentação atualizada com pesquisa de UX e atribuição das referências.
+- Build automático gera arte abstrata NOVA e ZIP instalável.
+
+NOVA 0.2.0
+- Protótipo inicial e pipeline de empacotamento.
