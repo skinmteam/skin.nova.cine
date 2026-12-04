@@ -77,16 +77,18 @@ idraw.text((126, 155), "N", fill=(226, 250, 247), stroke_width=5, stroke_fill=(5
 icon.save(ROOT / "icon.png")
 base.resize((1280, 720)).convert("RGB").save(ROOT / "fanart.jpg", quality=91)
 
-# Install ZIP: addon.xml must be at archive root for Kodi's ZIP installer.
+# Kodi installable archive: the addon folder is the ZIP's top-level directory.
 archive = DIST / "skin.nova.zip"
+addon_id = "skin.nova"
 include = ["addon.xml", "icon.png", "fanart.jpg", "LICENSE.txt", "README.md", "changelog.txt", "1080i", "colors", "media", "resources"]
 with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED, compresslevel=8) as z:
     for entry in include:
         path = ROOT / entry
         if path.is_file():
-            z.write(path, path.relative_to(ROOT).as_posix())
+            z.write(path, (Path(addon_id) / entry).as_posix())
         elif path.is_dir():
-            for file in path.rglob("*"):
+            for file in sorted(path.rglob("*")):
                 if file.is_file():
-                    z.write(file, file.relative_to(ROOT).as_posix())
+                    relative = file.relative_to(ROOT)
+                    z.write(file, (Path(addon_id) / relative).as_posix())
 print(f"Created {archive} ({archive.stat().st_size} bytes)")
