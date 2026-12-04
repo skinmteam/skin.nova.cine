@@ -7,6 +7,9 @@ on:
       - 'dist/**'
 permissions:
   contents: write
+concurrency:
+  group: nova-skin-package
+  cancel-in-progress: true
 jobs:
   package:
     runs-on: ubuntu-latest
