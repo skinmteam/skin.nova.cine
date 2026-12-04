@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<fonts>
+  <fontset id="Default" unicode="true">
+    <font><name>font14</name><filename>arial.ttf</filename><size>14</size></font>
+    <font><name>font16</name><filename>arial.ttf</filename><size>16</size></font>
+    <font><name>font18</name><filename>arial.ttf</filename><size>18</size></font>
+    <font><name>font20</name><filename>arial.ttf</filename><size>20</size></font>
+    <font><name>font30</name><filename>arial.ttf</filename><size>30</size></font>
+    <font><name>font36</name><filename>arial.ttf</filename><size>36</size></font>
+  </fontset>
+</fonts>
