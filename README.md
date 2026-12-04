@@ -1,18 +1,12 @@
-# NOVA Skin — protótipo para Kodi
+# NOVA Skin para Kodi — 0.2.0
 
-NOVA é uma skin experimental para Kodi com direção visual cinematográfica, navegação organizada e personalização planejada. Esta primeira entrega é um esqueleto de addon, não uma skin completa nem uma versão pronta para uso diário.
+Interface cinematográfica original, inspirada no padrão de navegação de plataformas de streaming: home de destaque, menus, navegação por filmes e séries e biblioteca local.
 
-## Estrutura
-- addon.xml — metadados e ponto de entrada
-- 1080i/ — telas e fontes iniciais
-- colors/ — paleta base
-- media/ — assets licenciados
+## Instalar
+Baixe o ZIP de instalação na distribuição do projeto. No Kodi, vá a **Add-ons → Instalar de um arquivo ZIP**, selecione o pacote e depois escolha **Interface → Skin → NOVA**.
 
-## Instalação para desenvolvimento
-Copie a pasta do addon para addons/ no diretório de dados do Kodi, reinicie e selecione NOVA Skin em Configurações → Interface → Skin. A compatibilidade deve ser validada na versão do Kodi instalada.
+## Estado
+Versão de desenvolvimento. Teste na sua versão do Kodi; recursos avançados de personalização e algumas janelas de detalhes continuam em evolução. O projeto não inclui conteúdo audiovisual.
 
-## Próximas etapas
-Construir a home funcional, criar assets próprios, implementar personalização e testar navegação, foco/controle remoto e desempenho.
-
-## Licença
-MIT — consulte LICENSE.txt.
+## Assets
+As imagens do pacote são artes abstratas próprias do projeto. Consulte o changelog para mudanças.
