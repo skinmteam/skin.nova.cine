@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<addon id="skin.nova" name="NOVA Skin" version="0.1.0" provider-name="NOVA">
+  <requires>
+    <import addon="xbmc.gui" version="5.17.0"/>
+  </requires>
+  <extension point="xbmc.gui.skin" default="1080i"/>
+  <extension point="xbmc.addon.metadata">
+    <summary lang="pt_BR">Interface cinematográfica e personalizável para Kodi.</summary>
+    <description lang="pt_BR">Skin experimental NOVA: visual escuro, navegação simples e base para personalização.</description>
+    <platform>all</platform>
+    <license>MIT</license>
+  </extension>
+</addon>
