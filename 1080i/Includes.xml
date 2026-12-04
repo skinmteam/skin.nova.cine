@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+  <include name="NovaBackground">
+    <control type="image">
+      <left>0</left><top>0</top><width>1920</width><height>1080</height>
+      <texture>special://skin/media/background.png</texture>
+      <colordiffuse>FF101018</colordiffuse>
+    </control>
+  </include>
+  <include name="NovaLabel">
+    <control type="label">
+      <font>font16</font><textcolor>FFF5F5FA</textcolor>
+    </control>
+  </include>
+</includes>
