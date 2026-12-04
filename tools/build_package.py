@@ -7,7 +7,7 @@ MEDIA = ROOT / "media"
 MEDIA.mkdir(exist_ok=True)
 DIST = ROOT / "dist"
 DIST.mkdir(exist_ok=True)
-W, H = 1920, 1080
+W, H = 960, 540  # render soft artwork at half-HD; upscale on export for faster CI
 
 # NOVA original, abstract cinematic artwork — no service logos or title key art.
 base = Image.new("RGB", (W, H))
@@ -27,7 +27,7 @@ g.ellipse((920, -320, 2200, 920), fill=(68, 190, 190, 72))
 g.ellipse((1180, 110, 2040, 1000), fill=(105, 65, 210, 65))
 g.polygon([(1050, 1080), (1650, 180), (1920, 0), (1920, 1080)], fill=(20, 100, 150, 40))
 base = Image.alpha_composite(base.convert("RGBA"), glow.filter(ImageFilter.GaussianBlur(115)))
-base.convert("RGB").save(MEDIA / "background.png")
+base.convert("RGB").resize((1920, 1080), Image.Resampling.LANCZOS).save(MEDIA / "background.png")
 
 # Soft dark vignette and text-safe left gradient for the home hero.
 v = Image.new("RGBA", (W, H), (0, 0, 0, 0))
@@ -38,7 +38,7 @@ for y in range(H):
         alpha = int(150 * max(0, min(1, 1 - edge)))
         left = int(190 * max(0, 1 - x / 1450))
         vp[x, y] = (2, 5, 12, max(alpha, left))
-v.save(MEDIA / "vignette.png")
+v.resize((1920, 1080), Image.Resampling.LANCZOS).save(MEDIA / "vignette.png")
 
 hero = Image.new("RGBA", (W, H), (0, 0, 0, 0))
 hd = ImageDraw.Draw(hero)
@@ -46,7 +46,7 @@ hd.ellipse((1030, 100, 1930, 1020), fill=(55, 210, 190, 75))
 hd.ellipse((1280, 30, 2050, 780), fill=(130, 80, 235, 100))
 hd.polygon([(980, 1080), (1470, 180), (1920, 0), (1920, 1080)], fill=(24, 36, 80, 190))
 hero = hero.filter(ImageFilter.GaussianBlur(70))
-hero.save(MEDIA / "hero_art.png")
+hero.resize((1920, 1080), Image.Resampling.LANCZOS).save(MEDIA / "hero_art.png")
 
 fade = Image.new("RGBA", (W, H), (0, 0, 0, 0))
 fp = fade.load()
@@ -54,7 +54,7 @@ for y in range(H):
     for x in range(W):
         alpha = int(240 * max(0, 1 - x / 1500))
         fp[x, y] = (5, 8, 17, alpha)
-fade.save(MEDIA / "hero_fade.png")
+fade.resize((1920, 1080), Image.Resampling.LANCZOS).save(MEDIA / "hero_fade.png")
 
 palette = [(112, 68, 210), (25, 148, 170), (196, 70, 105), (54, 92, 176), (190, 115, 48), (50, 165, 130)]
 for index, color in enumerate(palette, 1):
