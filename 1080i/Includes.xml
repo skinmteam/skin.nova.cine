@@ -1,15 +1,1 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<includes>
-  <include name="NovaBackground">
-    <control type="image">
-      <left>0</left><top>0</top><width>1920</width><height>1080</height>
-      <texture>special://skin/media/background.png</texture>
-      <colordiffuse>FF101018</colordiffuse>
-    </control>
-  </include>
-  <include name="NovaLabel">
-    <control type="label">
-      <font>font16</font><textcolor>FFF5F5FA</textcolor>
-    </control>
-  </include>
-</includes>
+<?xml version="1.0" encoding="UTF-8"?><includes><include name="NovaBackdrop"><control type="image"><left>0</left><top>0</top><width>1920</width><height>1080</height><texture>special://skin/media/background.png</texture></control></include><include name="NovaTop"><control type="image"><left>0</left><top>0</top><width>1920</width><height>125</height><texture>white.png</texture><colordiffuse>DD070914</colordiffuse></control></include><include name="NovaButton"><control type="button"><height>54</height><font>font18</font><textcolor>FFBFC1D2</textcolor><focusedcolor>FFFFFFFF</focusedcolor><texturefocus>white.png</texturefocus><colordiffuse>FF783CE0</colordiffuse><texturenofocus>-</texturenofocus><onleft>100</onleft></control></include><include name="NovaSection"><control type="label"><font>font28</font><textcolor>FFF5F4FA</textcolor></control></include></includes>
