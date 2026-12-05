@@ -1,20 +1,19 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <addons>
-  <addon id="repository.nova" name="NOVA Repository" version="1.0.2" provider-name="skinmteam">
+  <addon id="repository.nova" name="NOVA Repository" version="1.0.3" provider-name="skinmteam">
+    <requires>
+      <import addon="xbmc.addon" version="12.0.0" />
+    </requires>
     <extension point="xbmc.addon.repository" name="NOVA Repository">
-      <requires>
-        <import addon="xbmc.addon" version="12.0.0" />
-      </requires>
-      <dir minversion="21.0.0">
+      <dir>
         <info compressed="false">https://raw.githubusercontent.com/skinmteam/skin.nova.cine/main/omega/addons.xml</info>
         <checksum>https://raw.githubusercontent.com/skinmteam/skin.nova.cine/main/omega/addons.xml.md5</checksum>
         <datadir zip="true">https://raw.githubusercontent.com/skinmteam/skin.nova.cine/main/omega/</datadir>
-        <hashes>false</hashes>
       </dir>
     </extension>
     <extension point="xbmc.addon.metadata">
-      <summary lang="pt_BR">Repositório oficial da skin NOVA</summary>
-      <description lang="pt_BR">Canal de distribuição e atualização da interface NOVA para Kodi 21 Omega ou superior, hospedado diretamente no GitHub.</description>
+      <summary lang="pt_BR">Repositório da skin NOVA para Kodi</summary>
+      <description lang="pt_BR">Canal de distribuição e atualização da interface NOVA para Kodi 20 Nexus ou superior, hospedado diretamente no GitHub.</description>
       <platform>all</platform>
       <license>MIT</license>
       <website>https://github.com/skinmteam/skin.nova.cine</website>
@@ -25,9 +24,9 @@
       </assets>
     </extension>
   </addon>
-  <addon id="skin.nova" name="NOVA" version="0.3.1" provider-name="NOVA Community">
+  <addon id="skin.nova" name="NOVA" version="0.3.2" provider-name="NOVA Community">
     <requires>
-      <import addon="xbmc.gui" version="5.17.0" />
+      <import addon="xbmc.gui" version="5.16.0" />
     </requires>
     <extension point="xbmc.gui.skin" debugging="false">
       <res width="1920" height="1080" aspect="1.78" default="true" folder="1080i" />
