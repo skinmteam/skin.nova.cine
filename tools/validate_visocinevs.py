@@ -20,7 +20,7 @@ def md5(path):
 
 addon=ET.parse(SRC/"addon.xml").getroot()
 version=addon.attrib.get("version","")
-require(addon.attrib.get("id")==ADDON_ID and version=="1.0.0","Invalid Visocinevs manifest")
+require(addon.attrib.get("id")==ADDON_ID and version=="1.0.1","Invalid Visocinevs manifest")
 gui=[x for x in addon.findall("./requires/import") if x.attrib.get("addon")=="xbmc.gui"]
 require(len(gui)==1 and gui[0].attrib.get("version")=="5.16.0","Expected xbmc.gui 5.16.0")
 res=addon.findall("./extension[@point='xbmc.gui.skin']/res")

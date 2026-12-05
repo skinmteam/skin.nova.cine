@@ -1,3 +1,8 @@
+Visocinevs 1.0.1
+- Ajuste de compatibilidade do requisito xbmc.gui para 5.15.0, permitindo instalação em Kodi Nexus e versões posteriores.
+- Atualização da validação automatizada para Kodi Omega.
+- Pacote refeito, publicado novamente e checksum regenerado.
+
 Visocinevs 1.0.0
 - Primeira versão da skin Visocinevs para Kodi.
 - Identificador exclusivo: skin.visocinevs.

@@ -31,7 +31,7 @@ jobs:
           unzip -q dist/skin.nova.zip -d .kodi-check/skin
           unzip -q dist/skin.visocinevs.zip -d .kodi-check/visocinevs
           cp repository.nova/addon.xml icon.png fanart.jpg .kodi-check/repository.nova/
-          python tools/run_kodi_addon_checker.py --branch nexus --skip-dependency-checks \
+          python tools/run_kodi_addon_checker.py --branch omega --skip-dependency-checks \
             .kodi-check/skin/skin.nova \
             .kodi-check/visocinevs/skin.visocinevs \
             .kodi-check/repository.nova
