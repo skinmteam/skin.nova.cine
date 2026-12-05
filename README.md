@@ -8,9 +8,11 @@ Os arquivos de instalação, o catálogo e os pacotes ficam no próprio reposit�
 
 ## Instalar ou corrigir o NOVA Repository
 
-**Pacote inicial atualizado (versão 1.0.1):**
+**ZIP de instalação direta (versão 1.0.1):**
 
-https://raw.githubusercontent.com/skinmteam/skin.nova.cine/main/repository.nova/repository.nova-1.0.1.zip
+[Baixar repository.nova-1.0.1.zip](https://raw.githubusercontent.com/skinmteam/skin.nova.cine/main/repository.nova/repository.nova-1.0.1.zip)
+
+**Use este endereço completo para baixar o ZIP.** Não use o endereço da pasta `repository.nova/` como se fosse um site de downloads: o GitHub não exibe automaticamente os arquivos ZIP ao abrir uma pasta pela URL `raw.githubusercontent.com`. O link acima aponta para o arquivo .zip exato.
 
 1. Baixe o ZIP acima no aparelho que será usado para instalar o Kodi, ou transfira-o para a TV por USB/rede.
 2. No Kodi, habilite Configurações → Sistema → Add-ons → Fontes desconhecidas.
