@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<window id="11101">
+  <defaultcontrol>50</defaultcontrol>
+  <controls>
+    <include>VisocinevsBackdrop</include><include>VisocinevsHeader</include>
+    <control type="label"><left>92</left><top>150</top><width>1100</width><height>72</height><label>SÉRIES</label><font>font56</font><textcolor>FFFFFFFF</textcolor></control>
+    <control type="label"><left>98</left><top>225</top><width>1200</width><height>38</height><label>HISTÓRIAS PARA MARATONAR</label><font>font18</font><textcolor>FF168CFF</textcolor></control>
+    <control type="panel" id="50"><left>82</left><top>290</top><width>1760</width><height>675</height><orientation>horizontal</orientation><itemlayout height="600" width="250"><include>VisocinevsCard</include></itemlayout><focusedlayout height="620" width="260"><include>VisocinevsCard</include></focusedlayout><content sortby="title" sortorder="ascending">videodb://tvshows/titles/</content></control>
+    <control type="button" id="900"><left>95</left><top>990</top><width>190</width><height>52</height><label>VOLTAR</label><font>font16</font><onup>50</onup><onclick>Back</onclick></control>
+    <control type="label"><left>310</left><top>997</top><width>900</width><height>36</height><label>$INFO[Container.NumItems] SÉRIES NA COLEÇÃO</label><font>font14</font><textcolor>FF9BBCEB</textcolor></control>
+  </controls>
+</window>

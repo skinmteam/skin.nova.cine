@@ -1,42 +1,39 @@
-# NOVA Skin para Kodi · 0.3.2
+# NOVA e Visocinevs — skins para Kodi
 
-NOVA é uma skin independente para Kodi, com interface de televisão e navegação por controle remoto.
+Este repositório distribui duas skins independentes para Kodi: NOVA e Visocinevs. O repositório de add-ons existente continua sendo \`repository.nova\`.
 
-## Compatibilidade
+## Visocinevs 1.0.0
 
-Esta versão usa `xbmc.gui 5.16.0`, a versão recomendada para Kodi 20 Nexus e compatível com versões posteriores. **Requer Kodi 20.0 ou superior.** O verificador oficial de add-ons é executado na linha Nexus para validar a compatibilidade do manifesto e dos arquivos.
+Skin cinematográfica com identidade em azul elétrico, preto e branco e monograma VS. Inclui início com itens em andamento e conteúdo recente, páginas de filmes e séries, navegação para biblioteca, favoritos, complementos e configurações, além de controles básicos de reprodução.
 
-## Instalação correta: repositório primeiro, skin depois
+**Download direto do ZIP da skin:**
 
-O Kodi trabalha com um repositório de add-ons: primeiro você instala o ZIP do repositório; depois, dentro do Kodi, abre esse repositório e instala a skin a partir do catálogo. Não instale o ZIP do repositório como se fosse a skin.
+[skin.visocinevs-1.0.0.zip](https://raw.githubusercontent.com/skinmteam/skin.nova.cine/main/omega/skin.visocinevs/skin.visocinevs-1.0.0.zip)
 
-**1. ZIP do repositório NOVA (versão 1.0.3):**
+No Kodi: Configurações → Add-ons → Instalar de um arquivo ZIP → selecione o arquivo baixado. O ZIP contém a pasta \`skin.visocinevs/\` no nível raiz.
 
-[Baixar repository.nova-1.0.3.zip](https://raw.githubusercontent.com/skinmteam/skin.nova.cine/main/repository.nova/repository.nova-1.0.3.zip)
+Também é possível instalar a partir do catálogo NOVA Repository: Add-ons → Instalar do repositório → NOVA Repository → Aparência → Skin → Visocinevs.
 
-**2. No Kodi:**
-1. Abra Configurações → Sistema → Add-ons e habilite Fontes desconhecidas.
-2. Entre em Add-ons → Instalar de um arquivo ZIP.
-3. Selecione `repository.nova-1.0.3.zip`.
-4. Aguarde o Kodi confirmar a instalação do NOVA Repository.
-5. Entre em Add-ons → Instalar do repositório → NOVA Repository → Aparência → Skin.
-6. Selecione NOVA e pressione Instalar. O Kodi deverá resolver as dependências e baixar o pacote da skin pelo repositório.
-7. Depois da instalação, confirme a troca para a skin NOVA.
+A skin apresenta filmes, séries e episódios que já existem nas bibliotecas e fontes configuradas no Kodi. Ela não fornece catálogo de conteúdo nem serviços de streaming.
 
-## Endereços usados pelo Kodi
+## NOVA
 
-O repositório lê o catálogo e os pacotes diretamente do GitHub:
+A skin NOVA existente permanece disponível e não é substituída pela Visocinevs. Para instalar o repositório bootstrap, siga as instruções abaixo.
 
-- `https://raw.githubusercontent.com/skinmteam/skin.nova.cine/main/omega/addons.xml`
-- `https://raw.githubusercontent.com/skinmteam/skin.nova.cine/main/omega/addons.xml.md5`
-- `https://raw.githubusercontent.com/skinmteam/skin.nova.cine/main/omega/`
+**ZIP do repositório NOVA (versão 1.0.3):**
 
-A pasta `omega/` contém o catálogo, o repositório e o ZIP versionado da skin no formato esperado pelo Kodi: `addon-id/addon-id-version.zip`. O ZIP da skin é instalado pelo catálogo do repositório, não pelo ZIP bootstrap.
+[repository.nova-1.0.3.zip](https://raw.githubusercontent.com/skinmteam/skin.nova.cine/main/repository.nova/repository.nova-1.0.3.zip)
 
-## Validações
+1. Habilite Fontes desconhecidas em Configurações → Sistema → Add-ons.
+2. Abra Add-ons → Instalar de um arquivo ZIP e selecione \`repository.nova-1.0.3.zip\`.
+3. Depois, acesse Add-ons → Instalar do repositório → NOVA Repository → Aparência → Skin.
 
-O pipeline executa o verificador oficial `kodi-addon-checker` na linha Nexus e valida adicionalmente os manifestos XML, resolução da skin, dependência do Kodi, estrutura dos ZIPs, catálogo, URLs e checksums. A validação automática verifica os arquivos e pacotes; ela não substitui o teste final de instalação e navegação no aplicativo Kodi do dispositivo.
+## Endereços do catálogo Kodi
 
-## Licença
+- Catálogo: \`https://raw.githubusercontent.com/skinmteam/skin.nova.cine/main/omega/addons.xml\`
+- Checksum: \`https://raw.githubusercontent.com/skinmteam/skin.nova.cine/main/omega/addons.xml.md5\`
+- Pacotes: \`https://raw.githubusercontent.com/skinmteam/skin.nova.cine/main/omega/\`
 
-Código e artes geradas para NOVA: MIT, salvo indicação específica em arquivos individuais.
+## Compatibilidade e validação
+
+A Visocinevs declara \`xbmc.gui 5.16.0\` e resolução padrão 1920×1080 (16:9). A automação verifica manifestos, XML, ZIPs e checksums e executa o verificador oficial de add-ons do Kodi na linha Nexus. A validação automatizada não substitui o teste final no aplicativo Kodi do dispositivo.

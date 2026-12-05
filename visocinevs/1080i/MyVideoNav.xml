@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<window>
+  <defaultcontrol>50</defaultcontrol>
+  <controls>
+    <include>VisocinevsBackdrop</include><include>VisocinevsHeader</include>
+    <control type="label"><left>92</left><top>145</top><width>1200</width><height>68</height><label>$INFO[Container.FolderName]</label><font>font48</font><textcolor>FFFFFFFF</textcolor></control>
+    <control type="label"><left>98</left><top>215</top><width>1400</width><height>38</height><label>ESCOLHA SEU PRÓXIMO TÍTULO</label><font>font16</font><textcolor>FF168CFF</textcolor></control>
+    <control type="panel" id="50"><left>82</left><top>278</top><width>1760</width><height>690</height><orientation>horizontal</orientation>
+      <itemlayout height="640" width="250"><control type="image"><left>8</left><top>6</top><width>225</width><height>330</height><texture>$INFO[ListItem.Art(poster)]</texture><aspectratio>keep</aspectratio><fallback>special://skin/media/poster_fallback.jpg</fallback></control><control type="label"><left>8</left><top>344</top><width>225</width><height>48</height><label>$INFO[ListItem.Label]</label><font>font18</font><textcolor>FFF2F6FC</textcolor><wrap>true</wrap></control><control type="label"><left>8</left><top>396</top><width>225</width><height>34</height><label>$INFO[ListItem.Year]  •  $INFO[ListItem.Duration]</label><font>font14</font><textcolor>FF9BBCEB</textcolor></control></itemlayout>
+      <focusedlayout height="650" width="260"><control type="image"><left>0</left><top>0</top><width>240</width><height>340</height><texture>$INFO[ListItem.Art(poster)]</texture><aspectratio>keep</aspectratio><bordertexture border="5">white.png</bordertexture><bordersize>3</bordersize><fallback>special://skin/media/poster_fallback.jpg</fallback></control><control type="label"><left>4</left><top>350</top><width>230</width><height>48</height><label>$INFO[ListItem.Label]</label><font>font20</font><textcolor>FF7DBBFF</textcolor><wrap>true</wrap></control><control type="label"><left>4</left><top>405</top><width>230</width><height>34</height><label>$INFO[ListItem.Year]  •  $INFO[ListItem.Rating]</label><font>font14</font><textcolor>FFB9CBE1</textcolor></control></focusedlayout>
+    </control>
+  </controls>
+</window>

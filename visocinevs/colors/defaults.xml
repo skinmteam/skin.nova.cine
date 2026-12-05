@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<colors>
+  <color name="Primary">FF168CFF</color>
+  <color name="PrimaryBright">FF55B4FF</color>
+  <color name="PrimaryDark">FF0755B8</color>
+  <color name="TextPrimary">FFF5F8FF</color>
+  <color name="TextSecondary">FFB8C8DD</color>
+  <color name="Background">FF050914</color>
+  <color name="Focus">FF168CFF</color>
+</colors>

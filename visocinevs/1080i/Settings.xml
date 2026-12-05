@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<window id="11102">
+  <defaultcontrol>900</defaultcontrol>
+  <controls>
+    <include>VisocinevsBackdrop</include><include>VisocinevsHeader</include>
+    <control type="label"><left>92</left><top>155</top><width>1300</width><height>78</height><label>CONFIGURAÇÕES</label><font>font56</font><textcolor>FFFFFFFF</textcolor></control>
+    <control type="label"><left>98</left><top>235</top><width>1500</width><height>42</height><label>ATALHOS PARA OS RECURSOS NATIVOS DO KODI</label><font>font18</font><textcolor>FF168CFF</textcolor></control>
+    <control type="button" id="900"><left>100</left><top>330</top><width>560</width><height>68</height><label>APARÊNCIA E INTERFACE</label><font>font20</font><onright>901</onright><ondown>902</ondown><onclick>ActivateWindow(Settings)</onclick></control>
+    <control type="button" id="901"><left>700</left><top>330</top><width>560</width><height>68</height><label>GERENCIAR ADD-ONS</label><font>font20</font><onleft>900</onleft><ondown>903</ondown><onclick>ActivateWindow(AddonBrowser)</onclick></control>
+    <control type="button" id="902"><left>100</left><top>420</top><width>560</width><height>68</height><label>CONFIGURAÇÕES DO SISTEMA</label><font>font20</font><onup>900</onup><onright>903</onright><onclick>ActivateWindow(Settings)</onclick></control>
+    <control type="button" id="903"><left>700</left><top>420</top><width>560</width><height>68</height><label>BIBLIOTECA DE VÍDEOS</label><font>font20</font><onleft>902</onleft><onup>901</onup><onclick>ActivateWindow(Videos)</onclick></control>
+    <control type="textbox"><left>105</left><top>545</top><width>1350</width><height>120</height><label>As fontes de filmes e séries são gerenciadas nas bibliotecas e nos complementos do Kodi. A Visocinevs organiza e apresenta o conteúdo disponível; ela não cria catálogos nem instala serviços de streaming.</label><font>font18</font><textcolor>FFB7C8DF</textcolor></control>
+    <control type="button" id="904"><left>100</left><top>720</top><width>230</width><height>58</height><label>VOLTAR</label><font>font18</font><onup>902</onup><onclick>Back</onclick></control>
+  </controls>
+</window>
