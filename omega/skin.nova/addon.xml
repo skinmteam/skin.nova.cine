@@ -1,12 +1,20 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="skin.nova" name="NOVA" version="0.3.0" provider-name="NOVA Community">
-  <requires><import addon="xbmc.gui" version="5.17.0"/></requires>
-  <extension point="xbmc.gui.skin" default="1080i"/>
+<addon id="skin.nova" name="NOVA" version="0.3.1" provider-name="NOVA Community">
+  <requires>
+    <import addon="xbmc.gui" version="5.17.0"/>
+  </requires>
+  <extension point="xbmc.gui.skin" debugging="false">
+    <res width="1920" height="1080" aspect="1.78" default="true" folder="1080i"/>
+  </extension>
   <extension point="xbmc.addon.metadata">
     <summary lang="pt_BR">NOVA — interface cinematográfica para Kodi</summary>
     <description lang="pt_BR">Skin de sala de estar com destaque, hubs de filmes e séries, fileiras de biblioteca e navegação otimizada para controle remoto. Projeto independente em desenvolvimento.</description>
-    <platform>all</platform><license>MIT</license>
-    <assets><icon>icon.png</icon><fanart>fanart.jpg</fanart></assets>
+    <platform>all</platform>
+    <license>MIT</license>
+    <assets>
+      <icon>icon.png</icon>
+      <fanart>fanart.jpg</fanart>
+    </assets>
     <website>https://github.com/skinmteam/skin.nova.cine</website>
     <source>https://github.com/skinmteam/skin.nova.cine</source>
   </extension>

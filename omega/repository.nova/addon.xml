@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="repository.nova" name="NOVA Repository" version="1.0.1" provider-name="skinmteam">
+<addon id="repository.nova" name="NOVA Repository" version="1.0.2" provider-name="skinmteam">
   <extension point="xbmc.addon.repository" name="NOVA Repository">
     <requires>
       <import addon="xbmc.addon" version="12.0.0"/>
     </requires>
-    <dir minversion="20.9.1">
+    <dir minversion="21.0.0">
       <info compressed="false">https://raw.githubusercontent.com/skinmteam/skin.nova.cine/main/omega/addons.xml</info>
       <checksum>https://raw.githubusercontent.com/skinmteam/skin.nova.cine/main/omega/addons.xml.md5</checksum>
       <datadir zip="true">https://raw.githubusercontent.com/skinmteam/skin.nova.cine/main/omega/</datadir>
@@ -13,7 +13,7 @@
   </extension>
   <extension point="xbmc.addon.metadata">
     <summary lang="pt_BR">Repositório oficial da skin NOVA</summary>
-    <description lang="pt_BR">Canal de distribuição e atualização da interface NOVA para Kodi, hospedado diretamente no GitHub.</description>
+    <description lang="pt_BR">Canal de distribuição e atualização da interface NOVA para Kodi 21 Omega ou superior, hospedado diretamente no GitHub.</description>
     <platform>all</platform>
     <license>MIT</license>
     <website>https://github.com/skinmteam/skin.nova.cine</website>
