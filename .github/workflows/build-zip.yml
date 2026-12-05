@@ -28,8 +28,7 @@ jobs:
           mkdir -p .kodi-check/skin .kodi-check/repository.nova
           unzip -q dist/skin.nova.zip -d .kodi-check/skin
           cp repository.nova/addon.xml icon.png fanart.jpg .kodi-check/repository.nova/
-          kodi-addon-checker --branch omega --skip-dependency-checks .kodi-check/skin/skin.nova
-          kodi-addon-checker --branch omega --skip-dependency-checks .kodi-check/repository.nova
+          python tools/run_kodi_addon_checker.py --branch omega --skip-dependency-checks .kodi-check/skin/skin.nova .kodi-check/repository.nova
       - name: Build GitHub-hosted repository feed and bootstrap ZIP
         run: python tools/build_repository.py
       - name: Validate add-ons, compatibility, GitHub URLs, ZIP paths and checksums
