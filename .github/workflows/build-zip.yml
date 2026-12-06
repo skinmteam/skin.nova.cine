@@ -8,7 +8,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: kodi-skins-build-v5
+  group: kodi-skins-build-v6
   cancel-in-progress: true
 jobs:
   build:
