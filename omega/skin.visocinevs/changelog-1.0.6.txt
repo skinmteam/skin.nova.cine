@@ -1,0 +1,21 @@
+Visocinevs 1.0.6
+- Adicionada dependência obrigatória metadata.themoviedb.org.python >= 3.3.0 para metadados e artes de filmes.
+- Adicionada dependência obrigatória metadata.tvshows.themoviedb.org.python >= 1.7.14 para metadados e artes de séries.
+- O Kodi resolve automaticamente as dependências transitivas dos scrapers pelo repositório oficial, incluindo xbmc.python, xbmc.metadata e módulos adicionais quando exigidos.
+- Mantido o ABI gráfico correto: xbmc.gui 5.16.0 no catálogo Nexus e 5.17.0 no catálogo Omega/Piers.
+- Atualizados os validadores para exigir os dois scrapers TMDb e não exigir que complementos oficiais sejam duplicados no NOVA Repository.
+- O instalador da página continua sendo apenas repository.nova-1.0.4.zip; os scrapers e a skin são resolvidos pelo gerenciador de complementos do Kodi.
+
+Visocinevs 1.0.5
+- O NOVA Repository separa os catálogos Nexus e Omega/Piers pela versão do addon.xbmc instalada no Kodi.
+- Disponibilizado pacote Nexus com dependência xbmc.gui 5.16.0.
+- Disponibilizado pacote Omega/Piers com dependência xbmc.gui 5.17.0.
+- O catálogo de cada versão replica o manifesto correto da skin e publica seu ZIP e checksum no diretório correspondente.
+- Validações automatizadas verificam dependências, feed, pacote e checksums em ambos os catálogos.
+
+Visocinevs 1.0.4
+- Substituído o ícone anterior pelo símbolo VS azul e branco fornecido para o projeto.
+- Ajustado o processo de build para preservar o ícone de origem, sem redesenhar com arte genérica.
+- Validado o ícone em PNG opaco de 512×512.
+- Mantida a dependência xbmc.gui 5.17.0.
+- Adicionados metadados em inglês e português.
