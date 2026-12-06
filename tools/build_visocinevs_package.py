@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the Visocinevs add-on package for Kodi Nexus, Omega and Piers."""
+"""Build Visocinevs packages with required TMDb movie and TV scrapers."""
 from pathlib import Path
 import hashlib
 import math
@@ -14,10 +14,17 @@ DIST = ROOT / "dist"
 MEDIA.mkdir(parents=True, exist_ok=True)
 DIST.mkdir(parents=True, exist_ok=True)
 
+ADDON_ID = "skin.visocinevs"
+EXPECTED_VERSION = "1.0.6"
+SCRAPER_IMPORTS = {
+    "metadata.themoviedb.org.python": "3.3.0",
+    "metadata.tvshows.themoviedb.org.python": "1.7.14",
+}
+
 addon = ET.parse(SRC / "addon.xml").getroot()
 addon_id, version = addon.attrib.get("id"), addon.attrib.get("version")
-if addon_id != "skin.visocinevs" or not version:
-    raise SystemExit("Invalid Visocinevs addon.xml")
+if addon_id != ADDON_ID or version != EXPECTED_VERSION:
+    raise SystemExit(f"Expected {ADDON_ID} {EXPECTED_VERSION}, got {addon_id} {version}")
 res = addon.find("./extension[@point='xbmc.gui.skin']/res[@default='true']")
 if res is None or res.attrib.get("folder") != "1080i" or not (SRC / "1080i/Home.xml").is_file():
     raise SystemExit("Missing 1080i skin entry point")
@@ -75,16 +82,22 @@ background.resize((1280,720),Image.Resampling.LANCZOS).save(SRC/"fanart.jpg",qua
 
 
 def write_md5(path: Path) -> None:
-    digest = hashlib.md5(path.read_bytes()).hexdigest()
-    Path(str(path) + ".md5").write_text(digest, encoding="ascii")
+    Path(str(path) + ".md5").write_text(hashlib.md5(path.read_bytes()).hexdigest(), encoding="ascii")
 
 
 def addon_xml_for(gui_version: str) -> bytes:
     root = ET.parse(SRC / "addon.xml").getroot()
     imports = root.findall("./requires/import")
-    if len(imports) != 1 or imports[0].attrib.get("addon") != "xbmc.gui":
-        raise SystemExit("Visocinevs must declare exactly one xbmc.gui dependency")
-    imports[0].set("version", gui_version)
+    import_map = {node.attrib.get("addon"): node for node in imports}
+    expected_ids = {"xbmc.gui", *SCRAPER_IMPORTS.keys()}
+    if len(imports) != 3 or set(import_map) != expected_ids:
+        raise SystemExit(f"Visocinevs must declare exactly: {sorted(expected_ids)}")
+    import_map["xbmc.gui"].set("version", gui_version)
+    for addon_id, minimum in SCRAPER_IMPORTS.items():
+        if import_map[addon_id].attrib.get("version") != minimum:
+            raise SystemExit(f"Wrong minimum for {addon_id}: expected {minimum}")
+        if import_map[addon_id].attrib.get("optional", "false") == "true":
+            raise SystemExit(f"{addon_id} must be a required dependency")
     ET.indent(root, space="  ")
     return ET.tostring(root, encoding="UTF-8", xml_declaration=True)
 
@@ -96,7 +109,7 @@ def build_package(destination: Path, gui_version: str) -> None:
         for path in sorted(SRC.rglob("*")):
             if not path.is_file():
                 continue
-            relative = (Path(addon_id) / path.relative_to(SRC)).as_posix()
+            relative = (Path(ADDON_ID) / path.relative_to(SRC)).as_posix()
             if path == SRC / "addon.xml":
                 z.writestr(relative, manifest)
             else:
@@ -104,19 +117,20 @@ def build_package(destination: Path, gui_version: str) -> None:
     with zipfile.ZipFile(destination) as z:
         if z.testzip() is not None:
             raise SystemExit(f"Corrupt Visocinevs ZIP: {destination}")
-        if f"{addon_id}/addon.xml" not in z.namelist():
-            raise SystemExit(f"Package is missing addon.xml: {destination}")
-        packaged = ET.fromstring(z.read(f"{addon_id}/addon.xml"))
-        imported = packaged.find("./requires/import[@addon='xbmc.gui']")
-        if packaged.attrib.get("version") != version or imported is None or imported.attrib.get("version") != gui_version:
-            raise SystemExit(f"Wrong version or GUI dependency in {destination}")
-        if z.read(f"{addon_id}/icon.png") != icon_path.read_bytes():
+        packaged = ET.fromstring(z.read(f"{ADDON_ID}/addon.xml"))
+        packaged_imports = {x.attrib.get("addon"): x.attrib.get("version") for x in packaged.findall("./requires/import")}
+        expected_imports = {"xbmc.gui": gui_version, **SCRAPER_IMPORTS}
+        if packaged.attrib.get("id") != ADDON_ID or packaged.attrib.get("version") != version:
+            raise SystemExit(f"Wrong add-on ID/version in {destination}")
+        if packaged_imports != expected_imports:
+            raise SystemExit(f"Wrong dependency manifest in {destination}: {packaged_imports}")
+        if z.read(f"{ADDON_ID}/icon.png") != icon_path.read_bytes():
             raise SystemExit(f"Supplied VS icon was not included unchanged in {destination}")
     write_md5(destination)
-    print(f"Built {destination} ({destination.stat().st_size} bytes), xbmc.gui {gui_version}")
+    print(f"Built {destination} ({destination.stat().st_size} bytes), xbmc.gui {gui_version}, TMDb movie and TV scrapers")
 
 
-# One package per compatible Kodi release feed:
-# Nexus 20 = xbmc.gui 5.16.0; Omega 21 and Piers 22 = xbmc.gui 5.17.0.
-build_package(DIST / "nexus" / f"{addon_id}.zip", "5.16.0")
-build_package(DIST / f"{addon_id}.zip", "5.17.0")
+# Nexus 20 uses xbmc.gui 5.16.0; Omega 21/Piers 22 use 5.17.0.
+# The Team Kodi TMDb scrapers are available in both official add-on repositories.
+build_package(DIST / "nexus" / f"{ADDON_ID}.zip", "5.16.0")
+build_package(DIST / f"{ADDON_ID}.zip", "5.17.0")
