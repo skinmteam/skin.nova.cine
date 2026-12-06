@@ -1,24 +1,29 @@
+Visocinevs 1.0.4
+- Substituído o ícone anterior pelo símbolo VS azul e branco fornecido para o projeto.
+- Ajustado o processo de build para preservar o ícone de origem, sem redesenhá-lo com uma arte genérica.
+- Validado o ícone em PNG opaco de 512×512, sem canal alfa ou transparência.
+- Mantida a dependência obrigatória xbmc.gui 5.17.0, declarada no manifesto para resolução automática pelo gerenciador de complementos Kodi.
+- Confirmado que não há dependências externas adicionais: a skin usa controles e ações nativas do Kodi.
+- Adicionados summary e description em inglês (en_GB), além dos metadados em português.
+- Catálogo, pacote, arte do repositório e checksums regenerados.
+
 Visocinevs 1.0.3
 - Redesenhada a tela inicial com navegação superior, destaque dinâmico e fileiras horizontais.
 - Imagem, título, ano, gênero, duração e sinopse do destaque agora vêm do item selecionado na biblioteca Kodi.
 - Adicionadas chamadas funcionais para reproduzir o item em destaque e abrir suas informações.
 - Redesenhadas as páginas de filmes e séries com capa dinâmica, metadados e prateleiras de pôsteres.
 - Adicionada navegação para perfis, pesquisa da biblioteca, jogos, favoritos, add-ons e configurações.
-- Corrigido o atalho de favoritos para a janela FavouritesBrowser, usada nas versões modernas do Kodi.
 - Atualizada a dependência xbmc.gui para 5.17.0, ABI mínima das linhas Kodi Omega e Piers.
-- Pacote, catálogo do repositório e checksums regenerados pelo fluxo automatizado.
 
 Visocinevs 1.0.2
 - Corrigida a definição de fontes: adicionado font13, obrigatório para skins Kodi.
-- Fontes atualizadas para NotoSans-Regular.ttf, incluída na distribuição de fontes do Kodi.
+- Fontes atualizadas para NotoSans-Regular.ttf.
 - Restauradas as cores padrão exigidas pelas janelas e diálogos nativos do Kodi.
 - Textos, foco e estado desabilitado dos botões da tela de configurações agora têm cores explícitas e legíveis.
-- Versão publicada no catálogo do NOVA Repository para instalação e atualização pelo próprio Kodi.
 
 Visocinevs 1.0.1
 - Ajuste de compatibilidade do requisito xbmc.gui para a linha 5.16.0.
 - Atualização da validação automatizada para Kodi Omega.
-- Pacote refeito, publicado novamente e checksum regenerado.
 
 Visocinevs 1.0.0
 - Primeira versão da skin Visocinevs para Kodi.
@@ -27,5 +32,3 @@ Visocinevs 1.0.0
 - Tela inicial e hubs de filmes e séries conectados à biblioteca nativa do Kodi.
 - Atalhos para biblioteca, favoritos, add-ons e configurações.
 - OSD básico de reprodução com PlayerControl do Kodi.
-- Ícone e fanart próprios gerados pelo processo de build.
-- Compatibilidade declarada com xbmc.gui 5.16.0.
