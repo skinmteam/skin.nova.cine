@@ -33,3 +33,10 @@ A página principal oferece apenas o ZIP do repositório, não o ZIP da skin sep
 A skin usa a biblioteca do Kodi. Os scrapers importam metadados e artes dos arquivos que o usuário adiciona à biblioteca; eles não fornecem filmes, séries nem serviços de streaming.
 
 Projeto independente, sem vínculo oficial com a Kodi Foundation.
+
+
+## Identidade Visocinevs
+
+![Símbolo Visocinevs — V/S azul, branco e preto](visocinevs/logo.svg)
+
+A arte vetorial do símbolo está em [`visocinevs/logo.svg`](visocinevs/logo.svg) e também na pasta do pacote Omega. Consulte [`KODI_COMPATIBILITY.md`](KODI_COMPATIBILITY.md) para a matriz de versões e o endereço do ZIP instalador.
