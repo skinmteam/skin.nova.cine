@@ -1,39 +1,37 @@
 # NOVA e Visocinevs — skins para Kodi
 
-Este repositório distribui duas skins independentes para Kodi: NOVA e Visocinevs. O repositório de add-ons existente continua sendo \`repository.nova\`.
+Este repositório público distribui duas skins independentes para Kodi: NOVA e Visocinevs. A Visocinevs é oferecida pelo catálogo de complementos **NOVA Repository**, que permite encontrá-la dentro do próprio Kodi e receber atualizações sem procurar manualmente por novos ZIPs.
 
-## Visocinevs 1.0.0
+## Instalar ou atualizar a Visocinevs pelo Kodi
 
-Skin cinematográfica com identidade em azul elétrico, preto e branco e monograma VS. Inclui início com itens em andamento e conteúdo recente, páginas de filmes e séries, navegação para biblioteca, favoritos, complementos e configurações, além de controles básicos de reprodução.
+Se o **NOVA Repository** já estiver instalado:
+1. Abra **Add-ons → Instalar do repositório**.
+2. Selecione **NOVA Repository**.
+3. Abra **Aparência → Skin**.
+4. Selecione **Visocinevs → Instalar**.
 
-**Download direto do ZIP da skin:**
+A versão atual é **1.0.2**. Atualizações futuras serão publicadas no mesmo catálogo.
 
-[skin.visocinevs-1.0.0.zip](https://raw.githubusercontent.com/skinmteam/skin.nova.cine/main/omega/skin.visocinevs/skin.visocinevs-1.0.0.zip)
+### Instalar o NOVA Repository pela primeira vez
+O repositório precisa ser instalado uma única vez como complemento bootstrap. Se ele ainda não aparecer na lista de repositórios do Kodi:
 
-No Kodi: Configurações → Add-ons → Instalar de um arquivo ZIP → selecione o arquivo baixado. O ZIP contém a pasta \`skin.visocinevs/\` no nível raiz.
+1. Habilite **Fontes desconhecidas** em Configurações → Sistema → Add-ons.
+2. Baixe `repository.nova-1.0.3.zip` na pasta `repository.nova/` deste projeto.
+3. No Kodi, selecione **Add-ons → Instalar de um arquivo ZIP** e abra esse arquivo.
+4. Depois, volte a **Instalar do repositório → NOVA Repository → Aparência → Skin → Visocinevs**.
 
-Também é possível instalar a partir do catálogo NOVA Repository: Add-ons → Instalar do repositório → NOVA Repository → Aparência → Skin → Visocinevs.
-
-A skin apresenta filmes, séries e episódios que já existem nas bibliotecas e fontes configuradas no Kodi. Ela não fornece catálogo de conteúdo nem serviços de streaming.
+A skin não exige baixar o ZIP da Visocinevs diretamente nem instalá-lo manualmente quando o NOVA Repository já está configurado.
 
 ## NOVA
 
-A skin NOVA existente permanece disponível e não é substituída pela Visocinevs. Para instalar o repositório bootstrap, siga as instruções abaixo.
+A skin NOVA existente permanece disponível e não é substituída pela Visocinevs.
 
-**ZIP do repositório NOVA (versão 1.0.3):**
+## Endereços técnicos do catálogo Kodi
 
-[repository.nova-1.0.3.zip](https://raw.githubusercontent.com/skinmteam/skin.nova.cine/main/repository.nova/repository.nova-1.0.3.zip)
+- Catálogo: `https://raw.githubusercontent.com/skinmteam/skin.nova.cine/main/omega/addons.xml`
+- Checksum do catálogo: `https://raw.githubusercontent.com/skinmteam/skin.nova.cine/main/omega/addons.xml.md5`
+- Pacotes: `https://raw.githubusercontent.com/skinmteam/skin.nova.cine/main/omega/`
 
-1. Habilite Fontes desconhecidas em Configurações → Sistema → Add-ons.
-2. Abra Add-ons → Instalar de um arquivo ZIP e selecione \`repository.nova-1.0.3.zip\`.
-3. Depois, acesse Add-ons → Instalar do repositório → NOVA Repository → Aparência → Skin.
+## Sobre o projeto
 
-## Endereços do catálogo Kodi
-
-- Catálogo: \`https://raw.githubusercontent.com/skinmteam/skin.nova.cine/main/omega/addons.xml\`
-- Checksum: \`https://raw.githubusercontent.com/skinmteam/skin.nova.cine/main/omega/addons.xml.md5\`
-- Pacotes: \`https://raw.githubusercontent.com/skinmteam/skin.nova.cine/main/omega/\`
-
-## Compatibilidade e validação
-
-A Visocinevs declara \`xbmc.gui 5.16.0\` e resolução padrão 1920×1080 (16:9). A automação verifica manifestos, XML, ZIPs e checksums e executa o verificador oficial de add-ons do Kodi na linha Nexus. A validação automatizada não substitui o teste final no aplicativo Kodi do dispositivo.
+A Visocinevs apresenta filmes, séries e episódios que já existem nas bibliotecas e fontes configuradas no Kodi. Ela não fornece catálogo de conteúdo nem serviços de streaming. O projeto é independente e não possui vínculo oficial com a Kodi Foundation.
