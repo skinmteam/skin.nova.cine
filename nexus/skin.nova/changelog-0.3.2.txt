@@ -1,0 +1,20 @@
+NOVA 0.3.2
+- Usa xbmc.gui 5.16.0, a versão mínima recomendada para Kodi 20 Nexus e compatível com versões posteriores.
+- Mantém a resolução padrão 1920x1080 declarada por meio do elemento res do Kodi.
+- Corrige o manifesto do repositório: requires como elemento irmão de extension e diretório remoto no formato aceito pelo Kodi.
+- O repositório instala a skin pelo catálogo interno do Kodi.
+
+NOVA 0.3.1
+- Corrige o manifesto da skin: resolução 1920x1080 declarada com o elemento res exigido pelo Kodi.
+- Mantém a dependência xbmc.gui 5.17.0 e restringe o catálogo ao Kodi 21 Omega ou superior.
+- Reforça a validação de manifesto, repositório, pacotes ZIP e checksums.
+
+NOVA 0.3.0
+- Reformulação da direção da home: hero de conteúdo, navegação TV e hubs de biblioteca.
+- Fileiras de continuar assistindo, filmes recém-adicionados e episódios recentes.
+- Página de navegação com layout poster/wide e informações auxiliares.
+- Documentação atualizada com pesquisa de UX e atribuição das referências.
+- Build automático gera arte abstrata NOVA e ZIP instalável.
+
+NOVA 0.2.0
+- Protótipo inicial e pipeline de empacotamento.

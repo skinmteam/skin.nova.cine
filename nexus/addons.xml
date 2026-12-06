@@ -1,0 +1,79 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<addons>
+  <addon id="repository.nova" name="NOVA Repository" version="1.0.4" provider-name="skinmteam">
+    <requires>
+      <import addon="xbmc.addon" version="12.0.0" />
+    </requires>
+    <extension point="xbmc.addon.repository" name="NOVA Repository">
+      <dir minversion="20.0.0" maxversion="20.99.999">
+        <info compressed="false">https://raw.githubusercontent.com/skinmteam/skin.nova.cine/main/nexus/addons.xml</info>
+        <checksum>https://raw.githubusercontent.com/skinmteam/skin.nova.cine/main/nexus/addons.xml.md5</checksum>
+        <datadir zip="true">https://raw.githubusercontent.com/skinmteam/skin.nova.cine/main/nexus/</datadir>
+      </dir>
+      <dir minversion="21.0.0">
+        <info compressed="false">https://raw.githubusercontent.com/skinmteam/skin.nova.cine/main/omega/addons.xml</info>
+        <checksum>https://raw.githubusercontent.com/skinmteam/skin.nova.cine/main/omega/addons.xml.md5</checksum>
+        <datadir zip="true">https://raw.githubusercontent.com/skinmteam/skin.nova.cine/main/omega/</datadir>
+      </dir>
+    </extension>
+    <extension point="xbmc.addon.metadata">
+      <summary lang="en_GB">NOVA Repository for compatible Kodi skins.</summary>
+      <summary lang="pt_BR">NOVA Repository — repositório de skins para versões compatíveis do Kodi.</summary>
+      <description lang="en_GB">Automatically selects the add-on catalogue for Kodi Nexus 20, Omega 21 and Piers 22, including compatible skin packages and dependency metadata.</description>
+      <description lang="pt_BR">Seleciona automaticamente o catálogo de complementos para Kodi Nexus 20, Omega 21 e Piers 22, incluindo pacotes de skins e metadados de dependências compatíveis.</description>
+      <platform>all</platform>
+      <license>MIT</license>
+      <website>https://github.com/skinmteam/skin.nova.cine</website>
+      <source>https://github.com/skinmteam/skin.nova.cine</source>
+      <assets>
+        <icon>icon.png</icon>
+        <fanart>fanart.jpg</fanart>
+      </assets>
+    </extension>
+  </addon>
+  <addon id="skin.nova" name="NOVA" version="0.3.2" provider-name="NOVA Community">
+    <requires>
+      <import addon="xbmc.gui" version="5.16.0" />
+    </requires>
+    <extension point="xbmc.gui.skin" debugging="false">
+      <res width="1920" height="1080" aspect="1.78" default="true" folder="1080i" />
+    </extension>
+    <extension point="xbmc.addon.metadata">
+      <summary lang="pt_BR">NOVA — interface cinematográfica para Kodi</summary>
+      <description lang="pt_BR">Skin de sala de estar com destaque, hubs de filmes e séries, fileiras de biblioteca e navegação otimizada para controle remoto. Projeto independente em desenvolvimento.</description>
+      <platform>all</platform>
+      <license>MIT</license>
+      <assets>
+        <icon>icon.png</icon>
+        <fanart>fanart.jpg</fanart>
+      </assets>
+      <website>https://github.com/skinmteam/skin.nova.cine</website>
+      <source>https://github.com/skinmteam/skin.nova.cine</source>
+    </extension>
+  </addon>
+  <addon id="skin.visocinevs" name="Visocinevs" version="1.0.5" provider-name="skinmteam">
+    <requires>
+      <import addon="xbmc.gui" version="5.16.0" />
+    </requires>
+    <extension point="xbmc.gui.skin" debugging="false">
+      <res width="1920" height="1080" aspect="1.78" default="true" folder="1080i" />
+    </extension>
+    <extension point="xbmc.addon.metadata">
+      <summary lang="en_GB">Visocinevs is a cinematic Kodi skin with a distinctive blue, white and black identity.</summary>
+      <summary lang="pt_BR">Visocinevs é uma skin cinematográfica para Kodi, com identidade azul, branca e preta.</summary>
+      <description lang="en_GB">A standalone Kodi skin with a dynamic library spotlight, horizontal shelves for movies and TV shows, artwork, metadata, search and native Kodi navigation. The NOVA Repository supplies a Kodi-version-matched dependency manifest.</description>
+      <description lang="pt_BR">Skin independente para Kodi com destaque dinâmico da biblioteca, fileiras horizontais de filmes e séries, artes, informações, pesquisa e navegação nativa. O NOVA Repository fornece o manifesto de dependências adequado à versão do Kodi.</description>
+      <disclaimer lang="en_GB">Content, artwork and playback depend on the libraries and add-ons configured by the user in Kodi. This skin does not provide films, TV shows or streaming services.</disclaimer>
+      <disclaimer lang="pt_BR">Conteúdo, capas e reprodução dependem das bibliotecas e dos complementos configurados pelo usuário no Kodi. Esta skin não fornece filmes, séries ou serviços de streaming.</disclaimer>
+      <news>1.0.5: NOVA Repository now selects the compatible Nexus, Omega or Piers feed automatically. Visocinevs uses the Kodi core xbmc.gui dependency only; no third-party add-on dependency is required.</news>
+      <platform>all</platform>
+      <license>MIT</license>
+      <assets>
+        <icon>icon.png</icon>
+        <fanart>fanart.jpg</fanart>
+      </assets>
+      <website>https://github.com/skinmteam/skin.nova.cine</website>
+      <source>https://github.com/skinmteam/skin.nova.cine</source>
+    </extension>
+  </addon>
+</addons>
