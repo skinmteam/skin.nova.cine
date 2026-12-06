@@ -1,5 +1,12 @@
+Visocinevs 1.0.2
+- Corrigida a definição de fontes: adicionado font13, obrigatório para skins Kodi.
+- Fontes atualizadas para NotoSans-Regular.ttf, incluída na distribuição de fontes do Kodi.
+- Restauradas as cores padrão exigidas pelas janelas e diálogos nativos do Kodi.
+- Textos, foco e estado desabilitado dos botões da tela de configurações agora têm cores explícitas e legíveis.
+- Versão publicada no catálogo do NOVA Repository para instalação e atualização pelo próprio Kodi.
+
 Visocinevs 1.0.1
-- Ajuste de compatibilidade do requisito xbmc.gui para 5.15.0, permitindo instalação em Kodi Nexus e versões posteriores.
+- Ajuste de compatibilidade do requisito xbmc.gui para a linha 5.16.0.
 - Atualização da validação automatizada para Kodi Omega.
 - Pacote refeito, publicado novamente e checksum regenerado.
 
