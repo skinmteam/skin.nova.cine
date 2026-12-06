@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <colors>
+  <!-- NOVA / Visocinevs brand palette -->
   <color name="Primary">FF168CFF</color>
   <color name="PrimaryBright">FF55B4FF</color>
   <color name="PrimaryDark">FF0755B8</color>
@@ -7,4 +8,32 @@
   <color name="TextSecondary">FFB8C8DD</color>
   <color name="Background">FF050914</color>
   <color name="Focus">FF168CFF</color>
+
+  <!-- Standard Kodi skin color names used by native windows and dialogs. -->
+  <color name="primary_background">FF0B1730</color>
+  <color name="secondary_background">FF102647</color>
+  <color name="dialog_tint">F20A1425</color>
+  <color name="dialog_header_tint">FF0D315C</color>
+  <color name="background">FF050914</color>
+  <color name="bg_image">FF909090</color>
+  <color name="bg_overlay">70000000</color>
+  <color name="black">FF050914</color>
+  <color name="white">FFF5F8FF</color>
+  <color name="grey">FF8E9AAF</color>
+  <color name="blue">FF168CFF</color>
+  <color name="red">FFFF5964</color>
+  <color name="button_focus">FF168CFF</color>
+  <color name="button_alt_focus">A6168CFF</color>
+  <color name="text_shadow">CC000000</color>
+  <color name="border_alpha">80FFFFFF</color>
+  <color name="disabled">FF8E9AAF</color>
+  <color name="selected">FF55B4FF</color>
+  <color name="invalid">FFFF5964</color>
+
+  <!-- Explicit text aliases keep native settings labels readable on dark panels. -->
+  <color name="text">FFF5F8FF</color>
+  <color name="text_focus">FFFFFFFF</color>
+  <color name="text_secondary">FFB8C8DD</color>
+  <color name="text_disabled">FF8E9AAF</color>
+  <color name="text_selected">FF55B4FF</color>
 </colors>
