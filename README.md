@@ -1,42 +1,35 @@
 # NOVA e Visocinevs — skins para Kodi
 
-Este repositório público distribui duas skins independentes para Kodi: NOVA e Visocinevs. O **NOVA Repository 1.0.4** seleciona automaticamente o catálogo e os pacotes compatíveis com a versão do Kodi instalada.
+Este repositório público distribui duas skins independentes para Kodi: NOVA e Visocinevs. O **NOVA Repository 1.0.4** seleciona automaticamente o catálogo compatível com a versão do Kodi instalada.
 
-## Dependências da Visocinevs
+## Dependências da Visocinevs 1.0.6
 
-A Visocinevs não depende de scripts ou complementos externos de terceiros. Sua única dependência declarada é `xbmc.gui`, a API gráfica que faz parte da própria instalação do Kodi.
+A Visocinevs declara três dependências obrigatórias no `addon.xml`:
+- `xbmc.gui`: API gráfica do Kodi, com ABI compatível com Nexus, Omega e Piers.
+- `metadata.themoviedb.org.python >= 3.3.0`: scraper oficial TMDb de filmes.
+- `metadata.tvshows.themoviedb.org.python >= 1.7.14`: scraper oficial TMDb de séries.
 
-O NOVA Repository publica o manifesto da skin com a ABI correspondente e mantém o pacote no mesmo catálogo:
-- **Kodi Nexus 20:** `xbmc.gui 5.16.0`, catálogo `nexus/`.
-- **Kodi Omega 21 e Piers 22:** `xbmc.gui 5.17.0`, catálogo `omega/`.
+Os dois scrapers são mantidos pela Team Kodi e publicados no repositório oficial de complementos do Kodi. O repositório oficial precisa estar habilitado. Ao instalar a Visocinevs, o gerenciador de complementos do Kodi resolve automaticamente os dois scrapers e suas dependências transitivas, como `xbmc.python`, `xbmc.metadata` e quaisquer módulos adicionais exigidos pela versão instalada.
 
-O repositório usa a versão de `xbmc.addon` fornecida pelo Kodi para selecionar o diretório correto. Não se deve copiar um ZIP de `xbmc.gui` para um repositório externo: é um complemento de sistema, distribuído com o Kodi.
+Não copie os scrapers oficiais nem bibliotecas do Kodi para dentro de um segundo ZIP. O instalador único da página é `repository.nova-1.0.4.zip`; ele instala o catálogo NOVA. A skin e os scrapers são baixados pelo gerenciador de complementos a partir dos repositórios correspondentes.
 
-Quando uma dependência externa vier a ser necessária, ela deverá ser declarada em `addon.xml`, cadastrada no `addons.xml` do catálogo correspondente e publicada com seu ZIP, manifesto e checksum. A validação automática reprova dependências externas sem pacote no catálogo.
+## Instalação
 
-## Instalar ou atualizar a Visocinevs pelo Kodi
+1. Mantenha habilitado o **Kodi Add-on Repository** oficial.
+2. Instale ou atualize `repository.nova-1.0.4.zip`.
+3. Abra **Add-ons → Instalar do repositório → NOVA Repository → Aparência → Skin**.
+4. Selecione **Visocinevs 1.0.6 → Instalar**.
+5. O Kodi instala também os dois scrapers TMDb e suas dependências transitivas.
 
-Se o **NOVA Repository** já estiver instalado, atualize o complemento **NOVA Repository** para a versão **1.0.4**. Depois:
-1. Abra **Add-ons → Instalar do repositório**.
-2. Selecione **NOVA Repository**.
-3. Abra **Aparência → Skin**.
-4. Selecione **Visocinevs → Instalar**.
+A página principal oferece apenas o ZIP do repositório, não o ZIP da skin separado.
 
-A versão publicada da skin é **1.0.5**.
+## Compatibilidade
 
-### Instalar o NOVA Repository pela primeira vez
-1. Habilite **Fontes desconhecidas** em Configurações → Sistema → Add-ons.
-2. Baixe `repository.nova-1.0.4.zip` na pasta `repository.nova/` deste projeto.
-3. No Kodi, selecione **Add-ons → Instalar de um arquivo ZIP** e abra esse arquivo.
-4. Volte a **Instalar do repositório → NOVA Repository → Aparência → Skin → Visocinevs**.
+- Kodi Nexus 20: `xbmc.gui 5.16.0`.
+- Kodi Omega 21 e Piers 22: `xbmc.gui 5.17.0`.
 
-## Identidade visual e conteúdo
+## Conteúdo
 
-O ícone da skin usa o símbolo VS azul e branco enviado para o projeto. O NOVA Repository mantém identidade e ícone próprios. Imagens, títulos e metadados do destaque vêm da biblioteca configurada no Kodi. A skin não fornece catálogo de filmes, séries, jogos nem serviços de streaming.
+A skin usa a biblioteca do Kodi. Os scrapers importam metadados e artes dos arquivos que o usuário adiciona à biblioteca; eles não fornecem filmes, séries nem serviços de streaming.
 
-## Catálogos técnicos
-
-- Nexus 20: `https://raw.githubusercontent.com/skinmteam/skin.nova.cine/main/nexus/addons.xml`
-- Omega 21 / Piers 22: `https://raw.githubusercontent.com/skinmteam/skin.nova.cine/main/omega/addons.xml`
-
-O projeto é independente e não possui vínculo oficial com a Kodi Foundation.
+Projeto independente, sem vínculo oficial com a Kodi Foundation.
