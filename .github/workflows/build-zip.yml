@@ -33,11 +33,13 @@ jobs:
           unzip -q dist/skin.visocinevs.zip -d .kodi-check/visocinevs-omega
           cp repository.nova/addon.xml icon.png fanart.jpg .kodi-check/repository.nova/
       - name: Run official Kodi add-on checker for Nexus ABI
+        # The checker's Nexus repository XSD predates dir minversion/maxversion.
+        # Kodi itself has supported those directory filters since Matrix; the
+        # current repository manifest is checked with the Omega schema below.
         run: |
           python tools/run_kodi_addon_checker.py --branch nexus --skip-dependency-checks \
             .kodi-check/skin/skin.nova \
-            .kodi-check/visocinevs-nexus/skin.visocinevs \
-            .kodi-check/repository.nova
+            .kodi-check/visocinevs-nexus/skin.visocinevs
       - name: Run official Kodi add-on checker for Omega/Piers ABI
         run: |
           python tools/run_kodi_addon_checker.py --branch omega --skip-dependency-checks \
