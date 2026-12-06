@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Validate Visocinevs XML, package root, texture references, feed and checksums."""
+"""Validate Visocinevs XML, required fonts/colors, package root, feed and checksums."""
 from pathlib import Path, PurePosixPath
 import hashlib
+import re
 import xml.etree.ElementTree as ET
 import zipfile
 
@@ -10,6 +11,8 @@ SRC=ROOT/"visocinevs"
 DIST=ROOT/"dist"
 OMEGA=ROOT/"omega"
 ADDON_ID="skin.visocinevs"
+EXPECTED_VERSION="1.0.2"
+EXPECTED_GUI="5.16.0"
 
 def require(ok,message):
     if not ok:
@@ -20,11 +23,35 @@ def md5(path):
 
 addon=ET.parse(SRC/"addon.xml").getroot()
 version=addon.attrib.get("version","")
-require(addon.attrib.get("id")==ADDON_ID and version=="1.0.1","Invalid Visocinevs manifest")
+require(addon.attrib.get("id")==ADDON_ID and version==EXPECTED_VERSION,"Invalid Visocinevs manifest")
 gui=[x for x in addon.findall("./requires/import") if x.attrib.get("addon")=="xbmc.gui"]
-require(len(gui)==1 and gui[0].attrib.get("version")=="5.16.0","Expected xbmc.gui 5.16.0")
+require(len(gui)==1 and gui[0].attrib.get("version")==EXPECTED_GUI,f"Expected xbmc.gui {EXPECTED_GUI}")
 res=addon.findall("./extension[@point='xbmc.gui.skin']/res")
 require(len(res)==1 and res[0].attrib.get("folder")=="1080i","Invalid default resolution")
+
+font_root=ET.parse(SRC/"1080i/Font.xml").getroot()
+font_map={node.findtext("name"):node.findtext("filename") for node in font_root.findall("./fontset/font")}
+require("font13" in font_map,"The Kodi-required font13 definition is missing")
+require(font_map["font13"]=="NotoSans-Regular.ttf","font13 must use Kodi's bundled NotoSans font")
+
+color_root=ET.parse(SRC/"colors/defaults.xml").getroot()
+color_map={node.attrib.get("name"):((node.text or "").strip()) for node in color_root.findall("color")}
+required_colors={
+    "primary_background","secondary_background","dialog_tint","dialog_header_tint",
+    "background","bg_image","bg_overlay","black","white","grey","blue","red",
+    "button_focus","button_alt_focus","text_shadow","border_alpha","disabled",
+    "selected","invalid","text","text_focus","text_secondary","text_disabled","text_selected",
+}
+missing=required_colors-set(color_map)
+require(not missing,f"Missing standard Kodi colors: {', '.join(sorted(missing))}")
+for name,value in color_map.items():
+    if name in required_colors:
+        require(re.fullmatch(r"[0-9A-Fa-f]{8}",value) is not None,f"Invalid AARRGGBB color for {name}: {value}")
+
+settings_root=ET.parse(SRC/"1080i/Settings.xml").getroot()
+for button in settings_root.findall(".//control[@type='button']"):
+    require(button.findtext("textcolor")=="FFF5F8FF","A settings button has no explicit readable text color")
+    require(button.findtext("focusedcolor")=="FFFFFFFF","A settings button has no explicit focus text color")
 
 xml_files=sorted(SRC.rglob("*.xml"))
 require(len(xml_files)>=10,"Source tree is missing XML windows")
@@ -77,4 +104,4 @@ entry=next((x for x in feed.findall("addon") if x.attrib.get("id")==ADDON_ID),No
 require(entry is not None and entry.attrib.get("version")==version,"Visocinevs missing from Kodi feed")
 feed_md5=OMEGA/"addons.xml.md5"
 require(feed_md5.is_file() and feed_md5.read_text().strip()==md5(feed_path),"Invalid feed MD5")
-print(f"Visocinevs {version} validated: {len(xml_files)} XML files, ZIP, art, feed and checksums")
+print(f"Visocinevs {version} validated: {len(xml_files)} XML files, required fonts/colors, ZIP, art, feed and checksums")
