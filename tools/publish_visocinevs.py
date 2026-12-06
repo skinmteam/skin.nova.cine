@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Publish Visocinevs in ABI-matched Nexus and Omega/Piers Kodi catalogues."""
+"""Publish Visocinevs with Kodi-version-matched GUI and TMDb scraper dependencies."""
 from pathlib import Path
 import copy
 import hashlib
@@ -14,6 +14,10 @@ NEXUS=ROOT/"nexus"
 ADDON_ID="skin.visocinevs"
 REPO_ID="repository.nova"
 SKIN_ID="skin.nova"
+SCRAPER_IMPORTS={
+    "metadata.themoviedb.org.python":"3.3.0",
+    "metadata.tvshows.themoviedb.org.python":"1.7.14",
+}
 
 
 def require(ok,message):
@@ -24,9 +28,16 @@ def require(ok,message):
 def manifest_for(gui_version):
     root=ET.parse(SRC/"addon.xml").getroot()
     imports=root.findall("./requires/import")
-    require(len(imports)==1 and imports[0].attrib.get("addon")=="xbmc.gui",
-            "Visocinevs must have one xbmc.gui dependency")
-    imports[0].set("version",gui_version)
+    import_map={node.attrib.get("addon"):node for node in imports}
+    expected_ids={"xbmc.gui",*SCRAPER_IMPORTS.keys()}
+    require(len(imports)==3 and set(import_map)==expected_ids,
+            f"Visocinevs must declare exactly these dependencies: {sorted(expected_ids)}")
+    import_map["xbmc.gui"].set("version",gui_version)
+    for addon_id,minimum in SCRAPER_IMPORTS.items():
+        require(import_map[addon_id].attrib.get("version")==minimum,
+                f"Wrong minimum version for {addon_id}")
+        require(import_map[addon_id].attrib.get("optional","false")!="true",
+                f"{addon_id} must be a required dependency")
     return root
 
 
@@ -43,9 +54,8 @@ def write_feed(path, roots):
 
 def publish_skin(directory, package, gui_version):
     addon=manifest_for(gui_version)
-    addon_id=addon.attrib["id"]
     version=addon.attrib["version"]
-    target=directory/addon_id
+    target=directory/ADDON_ID
     target.mkdir(parents=True,exist_ok=True)
     ET.indent(addon,space="  ")
     (target/"addon.xml").write_bytes(ET.tostring(addon,encoding="UTF-8",xml_declaration=True))
@@ -56,7 +66,7 @@ def publish_skin(directory, package, gui_version):
     changelog=SRC/"changelog.txt"
     if changelog.is_file():
         shutil.copy2(changelog,target/f"changelog-{version}.txt")
-    published=target/f"{addon_id}-{version}.zip"
+    published=target/f"{ADDON_ID}-{version}.zip"
     shutil.copy2(package,published)
     Path(str(published)+".md5").write_text(hashlib.md5(published.read_bytes()).hexdigest(),encoding="ascii")
     return addon
@@ -77,8 +87,8 @@ omega_payload=ET.tostring(omega_feed,encoding="UTF-8",xml_declaration=True)
 (OMEGA/"addons.xml").write_bytes(omega_payload)
 (OMEGA/"addons.xml.md5").write_text(hashlib.md5(omega_payload).hexdigest(),encoding="ascii")
 
-# The Nexus catalogue contains the same repository and NOVA packages plus a
-# Visocinevs manifest/package that requires the Nexus GUI ABI (5.16.0).
+# The Nexus catalogue keeps the same TMDb scraper minimums but uses its own
+# xbmc.gui ABI and package.
 nexus_package=DIST/"nexus"/f"{ADDON_ID}.zip"
 require(nexus_package.is_file(),"Missing Nexus-compatible Visocinevs package")
 if NEXUS.exists():
@@ -94,11 +104,16 @@ repo_root=ET.parse(ROOT/REPO_ID/"addon.xml").getroot()
 nova_root=ET.parse(ROOT/"addon.xml").getroot()
 write_feed(NEXUS/"addons.xml",[repo_root,nova_root,nexus_addon])
 
-# The Nexus feed must resolve every downloadable add-on through nexus/ itself.
-for addon in (repo_root,nova_root,nexus_addon):
-    addon_id=addon.attrib["id"]
-    version=addon.attrib["version"]
-    require((NEXUS/addon_id/f"{addon_id}-{version}.zip").is_file(),
-            f"Nexus feed entry {addon_id} has no package in nexus/{addon_id}/")
+for directory, expected_gui in ((NEXUS,"5.16.0"),(OMEGA,"5.17.0")):
+    feed=ET.parse(directory/"addons.xml").getroot()
+    published=feed.find(f"addon[@id='{ADDON_ID}']")
+    require(published is not None,"Visocinevs is missing from a Kodi-version catalogue")
+    require(published.find("requires/import[@addon='xbmc.gui']").attrib.get("version")==expected_gui,
+            "Wrong xbmc.gui version in repository catalogue")
+    for addon_id,minimum in SCRAPER_IMPORTS.items():
+        node=published.find(f"requires/import[@addon='{addon_id}']")
+        require(node is not None and node.attrib.get("version")==minimum,
+                f"Missing TMDb dependency {addon_id} from repository catalogue")
 
-print(f"Published {ADDON_ID} {version} for Nexus (xbmc.gui 5.16.0) and Omega/Piers (5.17.0)")
+version=nexus_addon.attrib["version"]
+print(f"Published {ADDON_ID} {version}: xbmc.gui Nexus 5.16.0 / Omega-Piers 5.17.0; TMDb movie and TV scrapers required")
