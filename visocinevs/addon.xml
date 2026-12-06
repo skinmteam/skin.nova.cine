@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="skin.visocinevs" name="Visocinevs" version="1.0.1" provider-name="skinmteam">
+<addon id="skin.visocinevs" name="Visocinevs" version="1.0.2" provider-name="skinmteam">
   <requires>
-    <import addon="xbmc.gui" version="5.15.0" />
+    <import addon="xbmc.gui" version="5.16.0" />
   </requires>
   <extension point="xbmc.gui.skin" debugging="false">
     <res width="1920" height="1080" aspect="1.78" default="true" folder="1080i" />
   </extension>
   <extension point="xbmc.addon.metadata">
     <summary lang="pt_BR">Visocinevs — cinema em casa</summary>
-    <description lang="pt_BR">Skin cinematográfica azul, preta e branca para Kodi. Organiza filmes, séries, episódios recentes, conteúdo em andamento, biblioteca e configurações do Kodi.</description>
+    <description lang="pt_BR">Skin cinematográfica azul, preta e branca para Kodi. Organiza filmes, séries, episódios recentes, conteúdo em andamento, biblioteca e configurações do Kodi. A versão 1.0.2 restaura as fontes e cores padrão necessárias para manter legíveis as telas nativas de configurações e diálogos do Kodi.</description>
     <platform>all</platform>
     <license>MIT</license>
     <assets>
