@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate Visocinevs Nexus/Omega packages, dependencies, feeds and checksums."""
+"""Validate Visocinevs packages, required TMDb scrapers, feeds and checksums."""
 from pathlib import Path, PurePosixPath
 import hashlib
 import re
@@ -15,8 +15,11 @@ OMEGA=ROOT/"omega"
 ADDON_ID="skin.visocinevs"
 REPO_ID="repository.nova"
 SKIN_ID="skin.nova"
-EXPECTED_VERSION="1.0.5"
-CORE_DEPENDENCIES={"xbmc.gui"}
+EXPECTED_VERSION="1.0.6"
+TMDB_DEPENDENCIES={
+    "metadata.themoviedb.org.python":"3.3.0",
+    "metadata.tvshows.themoviedb.org.python":"1.7.14",
+}
 
 
 def require(ok,message):
@@ -33,11 +36,17 @@ def dependencies(addon_root):
             for node in addon_root.findall("./requires/import")]
 
 
+def expected_dependencies(gui_version):
+    return [("xbmc.gui",gui_version,"false")]+[
+        (addon_id,minimum,"false") for addon_id,minimum in TMDB_DEPENDENCIES.items()
+    ]
+
+
 source_addon=ET.parse(SRC/"addon.xml").getroot()
 require(source_addon.attrib.get("id")==ADDON_ID and source_addon.attrib.get("version")==EXPECTED_VERSION,
         "Invalid Visocinevs source manifest")
-require(dependencies(source_addon)==[("xbmc.gui","5.17.0","false")],
-        "Omega/Piers source manifest must require only xbmc.gui 5.17.0")
+require(dependencies(source_addon)==expected_dependencies("5.17.0"),
+        "Source manifest must require xbmc.gui and both Team Kodi TMDb scrapers")
 
 metadata=source_addon.find("./extension[@point='xbmc.addon.metadata']")
 require(metadata is not None,"Missing Kodi add-on metadata extension")
@@ -112,8 +121,8 @@ def validate_package(path,expected_gui):
         packaged=ET.fromstring(z.read(manifest_name))
         require(packaged.attrib.get("id")==ADDON_ID and packaged.attrib.get("version")==EXPECTED_VERSION,
                 f"{path.name} has the wrong add-on ID/version")
-        require(dependencies(packaged)==[("xbmc.gui",expected_gui,"false")],
-                f"{path.name} does not declare exactly xbmc.gui {expected_gui}")
+        require(dependencies(packaged)==expected_dependencies(expected_gui),
+                f"{path.name} does not declare the expected Kodi and TMDb dependencies")
         require(z.read(f"{ADDON_ID}/icon.png")==icon_path.read_bytes(),
                 f"{path.name} does not contain the supplied VS icon")
         for name in names:
@@ -133,7 +142,7 @@ def validate_package(path,expected_gui):
     sidecar=Path(str(path)+".md5")
     require(sidecar.is_file() and sidecar.read_text().strip()==md5(path),
             f"Invalid MD5 for {path}")
-    print(f"Package OK: {path} (xbmc.gui {expected_gui})")
+    print(f"Package OK: {path} (xbmc.gui {expected_gui}, TMDb movie+TV)")
 
 
 validate_package(DIST/f"{ADDON_ID}.zip","5.17.0")
@@ -151,22 +160,16 @@ def validate_catalog(directory,expected_gui):
             f"{directory.name} catalog must contain exactly repository.nova, skin.nova and skin.visocinevs")
     require(entries[ADDON_ID].attrib.get("version")==EXPECTED_VERSION,
             f"{directory.name} feed does not publish Visocinevs {EXPECTED_VERSION}")
-    require(dependencies(entries[ADDON_ID])==[("xbmc.gui",expected_gui,"false")],
-            f"{directory.name} feed has the wrong Visocinevs dependency")
+    require(dependencies(entries[ADDON_ID])==expected_dependencies(expected_gui),
+            f"{directory.name} catalog does not publish both TMDb dependencies")
     require(dependencies(entries[REPO_ID])==[("xbmc.addon","12.0.0","false")],
             "NOVA Repository bootstrap dependency is incorrect")
 
-    # Every non-core dependency must also have an installable package in this
-    # repository catalogue; core add-ons are delivered with Kodi itself.
-    for dep_id,dep_version,optional in dependencies(entries[ADDON_ID]):
-        if dep_id in CORE_DEPENDENCIES:
-            continue
-        dep_entry=entries.get(dep_id)
-        require(dep_entry is not None,
-                f"Third-party dependency {dep_id} is not listed in {directory.name}/addons.xml")
-        dep_dir=directory/dep_id
-        dep_zip=dep_dir/f"{dep_id}-{dep_entry.attrib.get('version')}.zip"
-        require(dep_zip.is_file(),f"Third-party dependency package is missing: {dep_zip}")
+    # TMDb scrapers are deliberately resolved from Kodi's own official
+    # repository. Their transitive imports are handled by Kodi's resolver.
+    for dep_id in TMDB_DEPENDENCIES:
+        require(dep_id not in entries,
+                f"{dep_id} must not be duplicated in the NOVA catalog; use Kodi's official repository")
 
     for addon_id in (REPO_ID,SKIN_ID,ADDON_ID):
         entry=entries[addon_id]
@@ -181,10 +184,10 @@ def validate_catalog(directory,expected_gui):
                 f"Invalid published package checksum: {published}")
     require((directory/ADDON_ID/"icon.png").read_bytes()==icon_path.read_bytes(),
             f"{directory.name} repository icon is not the supplied VS icon")
-    print(f"Catalog OK: {directory.name}/addons.xml; Visocinevs xbmc.gui {expected_gui}")
+    print(f"Catalog OK: {directory.name}/addons.xml; Visocinevs ABI {expected_gui}; TMDb movie and TV dependencies")
 
 
 validate_catalog(NEXUS,"5.16.0")
 validate_catalog(OMEGA,"5.17.0")
 
-print("Visocinevs 1.0.5 validated: Kodi Nexus/Omega/Piers dependency feeds, icon, XML, dynamic UI, ZIPs and checksums")
+print("Visocinevs 1.0.6 validated: Nexus/Omega/Piers ABI manifests, TMDb dependencies, icon, XML, dynamic UI, ZIPs, feeds and checksums")
