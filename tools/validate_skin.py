@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate NOVA Repository version routing and Nexus/Omega package feeds."""
+"""Validate NOVA Repository routing and Nexus/Omega Visocinevs TMDb feeds."""
 from pathlib import Path, PurePosixPath
 import hashlib
 import xml.etree.ElementTree as ET
@@ -9,7 +9,13 @@ ROOT=Path(__file__).resolve().parents[1]
 DIST=ROOT/"dist"
 REPO_ID="repository.nova"
 SKIN_ID="skin.nova"
+VISO_ID="skin.visocinevs"
 REPO_VERSION="1.0.4"
+VISO_VERSION="1.0.6"
+TMDB_IMPORTS=[
+    ("metadata.themoviedb.org.python","3.3.0"),
+    ("metadata.tvshows.themoviedb.org.python","1.7.14"),
+]
 BRANCHES={
     "nexus":{"min":"20.0.0","max":"20.99.999","gui":"5.16.0"},
     "omega":{"min":"21.0.0","max":None,"gui":"5.17.0"},
@@ -28,6 +34,10 @@ def md5(path):
 
 def deps(root):
     return [(x.attrib.get("addon"),x.attrib.get("version")) for x in root.findall("./requires/import")]
+
+
+def expected_visocinevs_dependencies(gui):
+    return [("xbmc.gui",gui),*TMDB_IMPORTS]
 
 
 repo_root=ET.parse(ROOT/REPO_ID/"addon.xml").getroot()
@@ -55,10 +65,7 @@ expected={
     }
 }
 for node in dirs:
-    if "maxversion" in node.attrib:
-        key="nexus"
-    else:
-        key="omega"
+    key="nexus" if "maxversion" in node.attrib else "omega"
     conf=expected[key]
     require(node.attrib.get("minversion")==conf["minversion"],f"Incorrect {key} minversion")
     require(node.attrib.get("maxversion")==conf["maxversion"],f"Incorrect {key} maxversion")
@@ -67,7 +74,7 @@ for node in dirs:
     require(node.find("datadir").attrib.get("zip")=="true",f"{key} datadir must use ZIP packages")
 
 
-def check_zip(path,addon_id,version,dependency=None):
+def check_zip(path,addon_id,version,dependency=None,expected_imports=None):
     require(path.is_file(),f"Missing package {path}")
     with zipfile.ZipFile(path) as z:
         require(z.testzip() is None,f"Corrupt package {path}")
@@ -79,7 +86,11 @@ def check_zip(path,addon_id,version,dependency=None):
         root=ET.fromstring(z.read(xml_name))
         require(root.attrib.get("id")==addon_id and root.attrib.get("version")==version,
                 f"Manifest mismatch in {path.name}")
-        if dependency:
+        actual_imports=deps(root)
+        if expected_imports is not None:
+            require(actual_imports==expected_imports,
+                    f"Wrong dependency list in {path.name}: {actual_imports}")
+        elif dependency:
             imported=root.find("./requires/import[@addon='xbmc.gui']")
             require(imported is not None and imported.attrib.get("version")==dependency,
                     f"Wrong xbmc.gui dependency in {path.name}")
@@ -95,7 +106,7 @@ def validate_branch(name,gui):
     require(feed_md5.read_text().strip()==md5(feed_path),f"Invalid {name} feed MD5")
     feed=ET.parse(feed_path).getroot()
     entries={x.attrib.get("id"):x for x in feed.findall("addon")}
-    require(set(entries)=={REPO_ID,SKIN_ID,"skin.visocinevs"},
+    require(set(entries)=={REPO_ID,SKIN_ID,VISO_ID},
             f"{name} feed must list repository.nova, skin.nova and Visocinevs")
     for addon_id in (REPO_ID,SKIN_ID):
         target=directory/addon_id
@@ -105,19 +116,27 @@ def validate_branch(name,gui):
             require((target/file_name).is_file(),f"Missing {name}/{addon_id}/{file_name}")
         check_zip(target/f"{addon_id}-{version}.zip",addon_id,version,
                   "5.16.0" if addon_id==SKIN_ID else None)
-    viso=entries["skin.visocinevs"]
-    require(viso.attrib.get("version")=="1.0.5",f"Wrong Visocinevs version in {name} feed")
-    require(deps(viso)==[("xbmc.gui",gui)],f"Wrong Visocinevs dependency in {name} feed")
-    target=directory/"skin.visocinevs"
-    for file_name in ("addon.xml","icon.png","fanart.jpg",f"changelog-1.0.5.txt"):
+
+    viso=entries[VISO_ID]
+    require(viso.attrib.get("version")==VISO_VERSION,
+            f"Wrong Visocinevs version in {name} feed")
+    required=expected_visocinevs_dependencies(gui)
+    require(deps(viso)==required,
+            f"{name} feed must declare xbmc.gui plus the Team Kodi TMDb movie and TV scrapers")
+    target=directory/VISO_ID
+    for file_name in ("addon.xml","icon.png","fanart.jpg",f"changelog-{VISO_VERSION}.txt"):
         require((target/file_name).is_file(),f"Missing {name}/skin.visocinevs/{file_name}")
-    check_zip(target/"skin.visocinevs-1.0.5.zip","skin.visocinevs","1.0.5",gui)
-    # The repository add-on is itself downloadable from both selected catalogues.
+    check_zip(target/f"{VISO_ID}-{VISO_VERSION}.zip",VISO_ID,VISO_VERSION,
+              expected_imports=required)
+    # The scrapers are resolved from Kodi's official repository; they must
+    # not be duplicated in this private repository's catalogue or package set.
+    for scraper_id,_ in TMDB_IMPORTS:
+        require(scraper_id not in entries,
+                f"{scraper_id} must be obtained from Kodi's official add-on repository, not copied into NOVA")
     repo_manifest=ET.parse(target/"../repository.nova"/"addon.xml").getroot()
     require(repo_manifest.attrib.get("version")==REPO_VERSION,"Repository manifest/version mismatch")
 
 
-# Bootstrap ZIP is the single package users install from a ZIP file.
 bootstrap=DIST/f"{REPO_ID}-{REPO_VERSION}.zip"
 check_zip(bootstrap,REPO_ID,REPO_VERSION)
 check_zip(ROOT/REPO_ID/bootstrap.name,REPO_ID,REPO_VERSION)
@@ -127,7 +146,6 @@ index=ROOT/REPO_ID/"index.html"
 require(index.is_file() and bootstrap.name in index.read_text(encoding="utf-8"),
         "Repository landing page must link to the current bootstrap ZIP")
 
-# The same repository metadata is present in both version-specific feeds.
 for branch in BRANCHES:
     validate_branch(branch,BRANCHES[branch]["gui"])
     repo_entry=ET.parse(ROOT/branch/"addons.xml").getroot()
@@ -136,4 +154,4 @@ for branch in BRANCHES:
             f"{branch} feed repository version mismatch")
     check_zip(ROOT/branch/REPO_ID/f"{REPO_ID}-{REPO_VERSION}.zip",REPO_ID,REPO_VERSION)
 
-print("NOVA Repository 1.0.4 validated: automatic Nexus/Omega/Piers routing, packages, feeds and MD5")
+print("NOVA Repository 1.0.4 validated: Nexus/Omega/Piers feeds, Visocinevs 1.0.6, TMDb movie+TV imports, packages and MD5")
