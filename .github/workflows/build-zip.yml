@@ -44,7 +44,12 @@ jobs:
         run: |
           python tools/run_kodi_addon_checker.py --branch omega --skip-dependency-checks \
             .kodi-check/skin/skin.nova \
-            .kodi-check/visocinevs-omega/skin.visocinevs \
+            .kodi-check/visocinevs-omega/skin.visocinevs
+      - name: Validate repository directory filters with Kodi Matrix+ schema
+        # Matrix introduced dir minversion/maxversion. The add-on-checker's
+        # later branch lookup currently falls back to its legacy Nexus schema.
+        run: |
+          python tools/run_kodi_addon_checker.py --branch matrix --skip-dependency-checks \
             .kodi-check/repository.nova
       - name: Build GitHub-hosted repository feed and bootstrap ZIP
         run: python tools/build_repository.py
