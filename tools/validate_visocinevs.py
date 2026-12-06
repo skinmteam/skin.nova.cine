@@ -59,7 +59,6 @@ includes_text=(SRC/"1080i/Includes.xml").read_text(encoding="utf-8")
 movies_text=(SRC/"1080i/Movies.xml").read_text(encoding="utf-8")
 shows_text=(SRC/"1080i/TVShows.xml").read_text(encoding="utf-8")
 required_home=[
-    "Container(100).ListItem(0).Art(fanart)",
     "Container(100).ListItem(0).Label",
     "Container(100).ListItem(0).Plot",
     "PlayMedia($INFO[Container(100).ListItem(0).FileNameAndPath])",
@@ -68,8 +67,11 @@ required_home=[
 ]
 for item in required_home:
     require(item in home_text,f"Home is missing dynamic library feature: {item}")
+require("Container(100).ListItem(0).Art(fanart)" in includes_text,
+        "The shared feature artwork include has no dynamic Kodi library art")
 for path,text in (("Movies.xml",movies_text),("TVShows.xml",shows_text)):
-    require("Container(100).ListItem(0).Art(fanart)" in text,f"{path} has no dynamic hero artwork")
+    require("<include>VisocinevsFeatureArtwork</include>" in text,
+            f"{path} is missing the shared dynamic hero artwork include")
     require("Container(100).ListItem(0).Plot" in text,f"{path} has no dynamic synopsis")
     require("videodb://" in text,f"{path} has no Kodi library content path")
 for item in ("VideoLibrary.Search","ActivateWindow(FavouritesBrowser)","ActivateWindow(Profiles)","ActivateWindow(Games)"):
