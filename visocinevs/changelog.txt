@@ -1,27 +1,21 @@
+Visocinevs 1.0.6
+- Adicionada dependência obrigatória metadata.themoviedb.org.python >= 3.3.0 para metadados e artes de filmes.
+- Adicionada dependência obrigatória metadata.tvshows.themoviedb.org.python >= 1.7.14 para metadados e artes de séries.
+- O Kodi resolve automaticamente as dependências transitivas dos scrapers pelo repositório oficial, incluindo xbmc.python, xbmc.metadata e módulos adicionais quando exigidos.
+- Mantido o ABI gráfico correto: xbmc.gui 5.16.0 no catálogo Nexus e 5.17.0 no catálogo Omega/Piers.
+- Atualizados os validadores para exigir os dois scrapers TMDb e não exigir que complementos oficiais sejam duplicados no NOVA Repository.
+- O instalador da página continua sendo apenas repository.nova-1.0.4.zip; os scrapers e a skin são resolvidos pelo gerenciador de complementos do Kodi.
+
 Visocinevs 1.0.5
-- O NOVA Repository agora separa os catálogos Nexus e Omega/Piers pela versão do addon.xbmc instalada no Kodi.
+- O NOVA Repository separa os catálogos Nexus e Omega/Piers pela versão do addon.xbmc instalada no Kodi.
 - Disponibilizado pacote Nexus com dependência xbmc.gui 5.16.0.
 - Disponibilizado pacote Omega/Piers com dependência xbmc.gui 5.17.0.
 - O catálogo de cada versão replica o manifesto correto da skin e publica seu ZIP e checksum no diretório correspondente.
-- Confirmado que a skin não requer complementos externos: usa apenas a API gráfica e os recursos nativos do Kodi.
 - Validações automatizadas verificam dependências, feed, pacote e checksums em ambos os catálogos.
 
 Visocinevs 1.0.4
 - Substituído o ícone anterior pelo símbolo VS azul e branco fornecido para o projeto.
-- Ajustado o processo de build para preservar o ícone de origem, sem redesenhá-lo com uma arte genérica.
-- Validado o ícone em PNG opaco de 512×512, sem canal alfa ou transparência.
-- Mantida a dependência obrigatória xbmc.gui 5.17.0.
-- Confirmado que não há dependências externas adicionais.
-- Adicionados summary e description em inglês (en_GB), além dos metadados em português.
-
-Visocinevs 1.0.3
-- Redesenhada a tela inicial com navegação superior, destaque dinâmico e fileiras horizontais.
-- Imagem, título, ano, gênero, duração e sinopse do destaque agora vêm do item selecionado na biblioteca Kodi.
-- Redesenhadas as páginas de filmes e séries com capa dinâmica, metadados e prateleiras de pôsteres.
-- Adicionada navegação para perfis, pesquisa da biblioteca, jogos, favoritos, add-ons e configurações.
-
-Visocinevs 1.0.2
-- Corrigida a definição de fontes: adicionado font13, obrigatório para skins Kodi.
-- Fontes atualizadas para NotoSans-Regular.ttf.
-- Restauradas as cores padrão exigidas pelas janelas e diálogos nativos do Kodi.
-- Textos, foco e estado desabilitado dos botões da tela de configurações agora têm cores explícitas e legíveis.
+- Ajustado o processo de build para preservar o ícone de origem, sem redesenhar com arte genérica.
+- Validado o ícone em PNG opaco de 512×512.
+- Mantida a dependência xbmc.gui 5.17.0.
+- Adicionados metadados em inglês e português.
