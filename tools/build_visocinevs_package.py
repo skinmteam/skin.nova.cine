@@ -5,7 +5,7 @@ import hashlib
 import math
 import xml.etree.ElementTree as ET
 import zipfile
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageDraw, ImageFilter
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "visocinevs"
@@ -22,25 +22,16 @@ res = addon.find("./extension[@point='xbmc.gui.skin']/res[@default='true']")
 if res is None or res.attrib.get("folder") != "1080i" or not (SRC / "1080i/Home.xml").is_file():
     raise SystemExit("Missing 1080i skin entry point")
 
-# App-style VS monogram: electric-blue S with a white V nested over it.
-N = 512
-icon = Image.new("RGBA", (N, N), (3, 7, 18, 255))
-pix = icon.load()
-for y in range(N):
-    for x in range(N):
-        glow = max(0.0, 1.0 - math.sqrt(((x-365)/410)**2 + ((y-110)/410)**2))
-        pix[x, y] = (3, int(7+glow*18), int(18+glow*58), 255)
-font_path = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
-font_s = ImageFont.truetype(font_path, 392)
-font_v = ImageFont.truetype(font_path, 266)
-d = ImageDraw.Draw(icon)
-d.rounded_rectangle((18,18,494,494), radius=112, outline=(20,135,255,255), width=8)
-d.text((256,238), "S", font=font_s, anchor="mm", fill=(0,88,220,255),
-       stroke_width=10, stroke_fill=(8,43,113,255))
-d.text((256,275), "V", font=font_v, anchor="mm", fill=(246,250,255,255),
-       stroke_width=7, stroke_fill=(9,76,164,255))
-icon = icon.filter(ImageFilter.UnsharpMask(radius=2, percent=135, threshold=3))
-icon.convert("RGB").save(SRC / "icon.png", optimize=True)
+# Keep the artwork supplied for this add-on. The build must never redraw or
+# replace this icon with a generated placeholder.
+icon_path = SRC / "icon.png"
+if not icon_path.is_file():
+    raise SystemExit("Missing supplied Visocinevs icon.png")
+with Image.open(icon_path) as icon:
+    if icon.size != (512, 512):
+        raise SystemExit(f"Visocinevs icon must be 512x512, got {icon.size}")
+    if "A" in icon.getbands() or "transparency" in icon.info:
+        raise SystemExit("Visocinevs icon must use an opaque background")
 
 W, H = 1920, 1080
 background = Image.new("RGB", (W,H))
@@ -93,5 +84,7 @@ with zipfile.ZipFile(package) as z:
         raise SystemExit("The generated Visocinevs ZIP is corrupt")
     if f"{addon_id}/addon.xml" not in z.namelist():
         raise SystemExit("The package is missing addon.xml")
+    if z.read(f"{addon_id}/icon.png") != icon_path.read_bytes():
+        raise SystemExit("The supplied Visocinevs icon was not included unchanged")
 Path(str(package)+".md5").write_text(hashlib.md5(package.read_bytes()).hexdigest(),encoding="ascii")
 print(f"Built {package} ({package.stat().st_size} bytes)")

@@ -1,17 +1,18 @@
 #!/usr/bin/env python3
-"""Validate Visocinevs XML, dynamic library UI, fonts/colors, package, feed and checksums."""
+"""Validate Visocinevs dependencies, metadata, artwork, UI, package and repository feed."""
 from pathlib import Path, PurePosixPath
 import hashlib
 import re
 import xml.etree.ElementTree as ET
 import zipfile
+from PIL import Image
 
 ROOT=Path(__file__).resolve().parents[1]
 SRC=ROOT/"visocinevs"
 DIST=ROOT/"dist"
 OMEGA=ROOT/"omega"
 ADDON_ID="skin.visocinevs"
-EXPECTED_VERSION="1.0.3"
+EXPECTED_VERSION="1.0.4"
 EXPECTED_GUI="5.17.0"
 
 def require(ok,message):
@@ -25,9 +26,26 @@ addon=ET.parse(SRC/"addon.xml").getroot()
 version=addon.attrib.get("version","")
 require(addon.attrib.get("id")==ADDON_ID and version==EXPECTED_VERSION,"Invalid Visocinevs manifest")
 gui=[x for x in addon.findall("./requires/import") if x.attrib.get("addon")=="xbmc.gui"]
-require(len(gui)==1 and gui[0].attrib.get("version")==EXPECTED_GUI,f"Expected xbmc.gui {EXPECTED_GUI}")
+imports=addon.findall("./requires/import")
+require(len(imports)==1 and len(gui)==1 and gui[0].attrib.get("version")==EXPECTED_GUI,
+        f"Expected exactly the required xbmc.gui {EXPECTED_GUI} dependency; do not add unused dependencies")
+require(gui[0].attrib.get("optional","false")!="true","xbmc.gui must be a required dependency")
 res=addon.findall("./extension[@point='xbmc.gui.skin']/res")
 require(len(res)==1 and res[0].attrib.get("folder")=="1080i","Invalid default resolution")
+
+metadata=addon.find("./extension[@point='xbmc.addon.metadata']")
+require(metadata is not None,"Missing Kodi add-on metadata extension")
+require(metadata.find("summary[@lang='en_GB']") is not None,"Missing required en_GB summary")
+require(metadata.find("description[@lang='en_GB']") is not None,"Missing required en_GB description")
+assets=metadata.find("assets")
+require(assets is not None and assets.findtext("icon")=="icon.png","Manifest must declare the add-on icon")
+require(assets.findtext("fanart")=="fanart.jpg","Manifest must declare the add-on fanart")
+
+icon_path=SRC/"icon.png"
+with Image.open(icon_path) as icon:
+    require(icon.size==(512,512),f"Icon must be 512x512, got {icon.size}")
+    require("A" not in icon.getbands() and "transparency" not in icon.info,
+            "Icon must have an opaque background (no alpha/transparency)")
 
 font_root=ET.parse(SRC/"1080i/Font.xml").getroot()
 font_map={node.findtext("name"):node.findtext("filename") for node in font_root.findall("./fontset/font")}
@@ -53,7 +71,6 @@ for button in settings_root.findall(".//control[@type='button']"):
     require(button.findtext("textcolor")=="FFF5F8FF","A settings button has no explicit readable text color")
     require(button.findtext("focusedcolor")=="FFFFFFFF","A settings button has no explicit focus text color")
 
-# Guard against regressions to fixed, decorative hero text or dead navigation labels.
 home_text=(SRC/"1080i/Home.xml").read_text(encoding="utf-8")
 includes_text=(SRC/"1080i/Includes.xml").read_text(encoding="utf-8")
 movies_text=(SRC/"1080i/Movies.xml").read_text(encoding="utf-8")
@@ -83,7 +100,7 @@ for path in xml_files:
     ET.parse(path)
     print("XML OK:",path.relative_to(ROOT))
 
-for path in (SRC/"icon.png",SRC/"fanart.jpg",SRC/"media/background.png",SRC/"media/hero_art.jpg",
+for path in (SRC/"fanart.jpg",SRC/"media/background.png",SRC/"media/hero_art.jpg",
              SRC/"media/hero_fade.png",SRC/"media/vignette.png",SRC/"media/poster_fallback.jpg"):
     require(path.is_file(),f"Missing generated art: {path.relative_to(ROOT)}")
 
@@ -95,9 +112,15 @@ with zipfile.ZipFile(package) as z:
     require({PurePosixPath(n).parts[0] for n in names}=={ADDON_ID},"ZIP root must be skin.visocinevs/")
     require(f"{ADDON_ID}/addon.xml" in names and f"{ADDON_ID}/1080i/Home.xml" in names,
             "ZIP is missing required Kodi skin files")
+    require(z.read(f"{ADDON_ID}/icon.png")==icon_path.read_bytes(),
+            "The ZIP does not contain the supplied 512x512 VS icon")
     packaged=ET.fromstring(z.read(f"{ADDON_ID}/addon.xml"))
     require(packaged.attrib.get("id")==ADDON_ID and packaged.attrib.get("version")==version,
             "Packaged manifest differs from source manifest")
+    packaged_requires=packaged.findall("./requires/import")
+    require(len(packaged_requires)==1 and packaged_requires[0].attrib.get("addon")=="xbmc.gui"
+            and packaged_requires[0].attrib.get("version")==EXPECTED_GUI,
+            "Packaged dependency manifest is incorrect")
     for name in names:
         if name.endswith(".xml"):
             root=ET.fromstring(z.read(name))
@@ -121,11 +144,17 @@ published_md5=Path(str(published)+".md5")
 require(published_md5.is_file() and published_md5.read_text().strip()==md5(published),"Invalid published ZIP MD5")
 for name in ("addon.xml","icon.png","fanart.jpg"):
     require((published_dir/name).is_file(),f"Missing published metadata: {name}")
+require((published_dir/"icon.png").read_bytes()==icon_path.read_bytes(),
+        "Repository catalog artwork differs from the source icon")
 
 feed_path=OMEGA/"addons.xml"
 feed=ET.parse(feed_path).getroot()
 entry=next((x for x in feed.findall("addon") if x.attrib.get("id")==ADDON_ID),None)
 require(entry is not None and entry.attrib.get("version")==version,"Visocinevs missing from Kodi feed")
+feed_imports=entry.findall("./requires/import")
+require(len(feed_imports)==1 and feed_imports[0].attrib.get("addon")=="xbmc.gui"
+        and feed_imports[0].attrib.get("version")==EXPECTED_GUI,
+        "Kodi repository feed does not publish the required xbmc.gui dependency")
 feed_md5=Path(str(feed_path)+".md5")
 require(feed_md5.is_file() and feed_md5.read_text().strip()==md5(feed_path),"Invalid feed MD5")
-print(f"Visocinevs {version} validated: {len(xml_files)} XML files, dynamic screens, required fonts/colors, ZIP, art, feed and checksums")
+print(f"Visocinevs {version} validated: icon, metadata languages, required dependency, XML, dynamic screens, ZIP, feed and checksums")
