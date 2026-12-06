@@ -1,42 +1,43 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <window id="10000">
-  <defaultcontrol>10</defaultcontrol>
+  <defaultcontrol>100</defaultcontrol>
   <controls>
     <include>VisocinevsBackdrop</include>
+    <include>VisocinevsFeatureArtwork</include>
     <include>VisocinevsHeader</include>
-    <control type="group"><left>590</left><top>30</top><width>1270</width><height>64</height>
-      <control type="button" id="10"><left>0</left><top>0</top><width>128</width><height>58</height><label>INÍCIO</label><font>font16</font><onright>11</onright><ondown>100</ondown><onclick>ActivateWindow(Home)</onclick></control>
-      <control type="button" id="11"><left>132</left><top>0</top><width>136</width><height>58</height><label>FILMES</label><font>font16</font><onleft>10</onleft><onright>12</onright><ondown>100</ondown><onclick>ActivateWindow(11100)</onclick></control>
-      <control type="button" id="12"><left>272</left><top>0</top><width>136</width><height>58</height><label>SÉRIES</label><font>font16</font><onleft>11</onleft><onright>13</onright><ondown>100</ondown><onclick>ActivateWindow(11101)</onclick></control>
-      <control type="button" id="13"><left>412</left><top>0</top><width>180</width><height>58</height><label>BIBLIOTECA</label><font>font16</font><onleft>12</onleft><onright>14</onright><ondown>100</ondown><onclick>ActivateWindow(Videos)</onclick></control>
-      <control type="button" id="14"><left>596</left><top>0</top><width>160</width><height>58</height><label>FAVORITOS</label><font>font16</font><onleft>13</onleft><onright>15</onright><ondown>100</ondown><onclick>ActivateWindow(Favourites)</onclick></control>
-      <control type="button" id="15"><left>760</left><top>0</top><width>150</width><height>58</height><label>ADD-ONS</label><font>font16</font><onleft>14</onleft><onright>16</onright><ondown>100</ondown><onclick>ActivateWindow(AddonBrowser)</onclick></control>
-      <control type="button" id="16"><left>914</left><top>0</top><width>190</width><height>58</height><label>AJUSTES</label><font>font16</font><onleft>15</onleft><ondown>100</ondown><onclick>ActivateWindow(11102)</onclick></control>
+    <include>VisocinevsNavigation100</include>
+
+    <control type="label"><left>96</left><top>151</top><width>950</width><height>34</height><label>SEU CINEMA, A PARTIR DA SUA BIBLIOTECA</label><font>font14</font><textcolor>FF168CFF</textcolor></control>
+    <control type="label"><left>92</left><top>192</top><width>890</width><height>82</height><label>$INFO[Container(100).ListItem(0).Label]</label><font>font56</font><textcolor>FFFFFFFF</textcolor><shadowcolor>DD000000</shadowcolor></control>
+    <control type="label"><left>98</left><top>281</top><width>900</width><height>35</height><label>$INFO[Container(100).ListItem(0).Year]   •   $INFO[Container(100).ListItem(0).Genre]   •   $INFO[Container(100).ListItem(0).Duration]</label><font>font16</font><textcolor>FFF1F5FB</textcolor></control>
+    <control type="textbox"><left>98</left><top>326</top><width>760</width><height>104</height><label>$INFO[Container(100).ListItem(0).Plot]</label><font>font18</font><textcolor>FFD7E1EF</textcolor></control>
+    <control type="button" id="30"><left>98</left><top>447</top><width>235</width><height>58</height><label>▶  REPRODUZIR</label><font>font18</font><textcolor>FF061326</textcolor><focusedcolor>FF061326</focusedcolor><texturefocus>white.png</texturefocus><texturenofocus colordiffuse="FFEAF3FF">white.png</texturenofocus><onright>31</onright><ondown>100</ondown><onclick>PlayMedia($INFO[Container(100).ListItem(0).FileNameAndPath])</onclick></control>
+    <control type="button" id="31"><left>346</left><top>447</top><width>275</width><height>58</height><label>MAIS INFORMAÇÕES</label><font>font16</font><textcolor>FFF4F8FF</textcolor><focusedcolor>FF061326</focusedcolor><texturefocus>white.png</texturefocus><texturenofocus colordiffuse="AA0B1728">white.png</texturenofocus><onleft>30</onleft><ondown>100</ondown><onclick>SetFocus(100);Action(Info)</onclick></control>
+
+    <control type="label"><left>94</left><top>547</top><width>1200</width><height>38</height><label>DESTAQUES DA SUA BIBLIOTECA</label><font>font24</font><textcolor>FFFFFFFF</textcolor></control>
+    <control type="panel" id="100"><left>88</left><top>590</top><width>1745</width><height>153</height><orientation>horizontal</orientation><onup>30</onup><ondown>200</ondown>
+      <itemlayout height="142" width="270">
+        <control type="image"><left>5</left><top>4</top><width>258</width><height>132</height><texture>$INFO[ListItem.Art(fanart)]</texture><aspectratio>scale</aspectratio><fallback>special://skin/media/background.png</fallback></control>
+        <control type="label"><left>10</left><top>104</top><width>246</width><height>28</height><label>$INFO[ListItem.Label]</label><font>font14</font><textcolor>FFFFFFFF</textcolor></control>
+      </itemlayout>
+      <focusedlayout height="149" width="280">
+        <control type="image"><left>0</left><top>0</top><width>268</width><height>136</height><texture>$INFO[ListItem.Art(fanart)]</texture><aspectratio>scale</aspectratio><bordertexture border="5">white.png</bordertexture><bordersize>3</bordersize><fallback>special://skin/media/background.png</fallback></control>
+        <control type="label"><left>9</left><top>106</top><width>250</width><height>28</height><label>$INFO[ListItem.Label]</label><font>font14</font><textcolor>FF168CFF</textcolor></control>
+      </focusedlayout>
+      <content sortby="dateadded" sortorder="descending" limit="16">videodb://recentlyaddedmovies/</content>
     </control>
-    <control type="image"><left>780</left><top>120</top><width>1140</width><height>340</height><texture>special://skin/media/hero_art.jpg</texture><aspectratio>scale</aspectratio></control>
-    <control type="image"><left>0</left><top>110</top><width>1440</width><height>370</height><texture>special://skin/media/hero_fade.png</texture><aspectratio>scale</aspectratio></control>
-    <control type="label"><left>95</left><top>148</top><width>760</width><height>38</height><label>SEU UNIVERSO DE ENTRETENIMENTO</label><font>font16</font><textcolor>FF168CFF</textcolor></control>
-    <control type="label"><left>90</left><top>192</top><width>850</width><height>84</height><label>SEU CINEMA. DO SEU JEITO.</label><font>font56</font><textcolor>FFFFFFFF</textcolor><shadowcolor>CC000000</shadowcolor></control>
-    <control type="textbox"><left>98</left><top>295</top><width>680</width><height>62</height><label>Filmes, séries e episódios da sua biblioteca Kodi reunidos em uma interface cinematográfica.</label><font>font20</font><textcolor>FFD3DEEF</textcolor></control>
-    <control type="button" id="20"><left>100</left><top>375</top><width>260</width><height>58</height><label>VER FILMES</label><font>font18</font><onright>21</onright><onup>11</onup><ondown>100</ondown><onclick>ActivateWindow(11100)</onclick></control>
-    <control type="button" id="21"><left>372</left><top>375</top><width>290</width><height>58</height><label>ABRIR BIBLIOTECA</label><font>font18</font><onleft>20</onleft><onup>13</onup><ondown>100</ondown><onclick>ActivateWindow(Videos)</onclick></control>
-    <control type="label"><left>94</left><top>462</top><width>1100</width><height>36</height><label>CONTINUAR ASSISTINDO</label><font>font24</font><textcolor>FFF4F8FF</textcolor></control>
-    <control type="panel" id="100"><left>88</left><top>505</top><width>1745</width><height>145</height><orientation>horizontal</orientation><onup>20</onup><ondown>200</ondown>
-      <itemlayout height="132" width="270"><control type="image"><left>5</left><top>4</top><width>258</width><height>124</height><texture>$INFO[ListItem.Art(fanart)]</texture><aspectratio>scale</aspectratio><fallback>special://skin/media/background.png</fallback></control><control type="label"><left>10</left><top>100</top><width>245</width><height>28</height><label>$INFO[ListItem.Label]</label><font>font14</font><textcolor>FFFFFFFF</textcolor></control></itemlayout>
-      <focusedlayout height="140" width="280"><control type="image"><left>0</left><top>0</top><width>268</width><height>130</height><texture>$INFO[ListItem.Art(fanart)]</texture><aspectratio>scale</aspectratio><bordertexture border="5">white.png</bordertexture><bordersize>3</bordersize><fallback>special://skin/media/background.png</fallback></control><control type="label"><left>9</left><top>101</top><width>250</width><height>27</height><label>$INFO[ListItem.Label]</label><font>font14</font><textcolor>FF7DBBFF</textcolor></control></focusedlayout>
-      <content sortby="lastplayed" sortorder="descending" limit="15">videodb://inprogressmovies/</content>
-    </control>
-    <control type="label"><left>94</left><top>655</top><width>1100</width><height>36</height><label>FILMES ADICIONADOS RECENTEMENTE</label><font>font24</font><textcolor>FFF4F8FF</textcolor></control>
-    <control type="panel" id="200"><left>88</left><top>696</top><width>1745</width><height>170</height><orientation>horizontal</orientation><onup>100</onup><ondown>300</ondown>
-      <itemlayout height="160" width="150"><control type="image"><left>5</left><top>3</top><width>140</width><height>154</height><texture>$INFO[ListItem.Art(poster)]</texture><aspectratio>keep</aspectratio><fallback>special://skin/media/poster_fallback.jpg</fallback></control></itemlayout>
-      <focusedlayout height="166" width="160"><control type="image"><left>0</left><top>0</top><width>150</width><height>160</height><texture>$INFO[ListItem.Art(poster)]</texture><aspectratio>keep</aspectratio><bordertexture border="5">white.png</bordertexture><bordersize>3</bordersize><fallback>special://skin/media/poster_fallback.jpg</fallback></control></focusedlayout>
-      <content sortby="dateadded" sortorder="descending" limit="18">videodb://recentlyaddedmovies/</content>
-    </control>
-    <control type="label"><left>94</left><top>872</top><width>1100</width><height>36</height><label>SÉRIES E EPISÓDIOS RECENTES</label><font>font24</font><textcolor>FFF4F8FF</textcolor></control>
-    <control type="panel" id="300"><left>88</left><top>913</top><width>1745</width><height>150</height><orientation>horizontal</orientation><onup>200</onup>
-      <itemlayout height="140" width="250"><control type="image"><left>5</left><top>4</top><width>240</width><height>132</height><texture>$INFO[ListItem.Art(fanart)]</texture><aspectratio>scale</aspectratio><fallback>special://skin/media/background.png</fallback></control><control type="label"><left>9</left><top>105</top><width>230</width><height>26</height><label>$INFO[ListItem.Label]</label><font>font14</font><textcolor>FFFFFFFF</textcolor></control></itemlayout>
-      <focusedlayout height="145" width="260"><control type="image"><left>0</left><top>0</top><width>250</width><height>136</height><texture>$INFO[ListItem.Art(fanart)]</texture><aspectratio>scale</aspectratio><bordertexture border="5">white.png</bordertexture><bordersize>3</bordersize><fallback>special://skin/media/background.png</fallback></control><control type="label"><left>7</left><top>106</top><width>235</width><height>26</height><label>$INFO[ListItem.Label]</label><font>font14</font><textcolor>FF7DBBFF</textcolor></control></focusedlayout>
-      <content sortby="dateadded" sortorder="descending" limit="15">videodb://recentlyaddedepisodes/</content>
+
+    <control type="label"><left>94</left><top>766</top><width>1200</width><height>38</height><label>CONTINUAR ASSISTINDO</label><font>font24</font><textcolor>FFFFFFFF</textcolor></control>
+    <control type="panel" id="200"><left>88</left><top>808</top><width>1745</width><height>158</height><orientation>horizontal</orientation><onup>100</onup>
+      <itemlayout height="145" width="270">
+        <control type="image"><left>5</left><top>4</top><width>258</width><height>135</height><texture>$INFO[ListItem.Art(fanart)]</texture><aspectratio>scale</aspectratio><fallback>special://skin/media/background.png</fallback></control>
+        <control type="label"><left>10</left><top>108</top><width>246</width><height>28</height><label>$INFO[ListItem.Label]</label><font>font14</font><textcolor>FFFFFFFF</textcolor></control>
+      </itemlayout>
+      <focusedlayout height="150" width="280">
+        <control type="image"><left>0</left><top>0</top><width>268</width><height>140</height><texture>$INFO[ListItem.Art(fanart)]</texture><aspectratio>scale</aspectratio><bordertexture border="5">white.png</bordertexture><bordersize>3</bordersize><fallback>special://skin/media/background.png</fallback></control>
+        <control type="label"><left>9</left><top>109</top><width>250</width><height>28</height><label>$INFO[ListItem.Label]</label><font>font14</font><textcolor>FF168CFF</textcolor></control>
+      </focusedlayout>
+      <content sortby="lastplayed" sortorder="descending" limit="16">videodb://inprogressmovies/</content>
     </control>
   </controls>
 </window>

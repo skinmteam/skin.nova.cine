@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate Visocinevs XML, required fonts/colors, package root, feed and checksums."""
+"""Validate Visocinevs XML, dynamic library UI, fonts/colors, package, feed and checksums."""
 from pathlib import Path, PurePosixPath
 import hashlib
 import re
@@ -11,8 +11,8 @@ SRC=ROOT/"visocinevs"
 DIST=ROOT/"dist"
 OMEGA=ROOT/"omega"
 ADDON_ID="skin.visocinevs"
-EXPECTED_VERSION="1.0.2"
-EXPECTED_GUI="5.16.0"
+EXPECTED_VERSION="1.0.3"
+EXPECTED_GUI="5.17.0"
 
 def require(ok,message):
     if not ok:
@@ -52,6 +52,28 @@ settings_root=ET.parse(SRC/"1080i/Settings.xml").getroot()
 for button in settings_root.findall(".//control[@type='button']"):
     require(button.findtext("textcolor")=="FFF5F8FF","A settings button has no explicit readable text color")
     require(button.findtext("focusedcolor")=="FFFFFFFF","A settings button has no explicit focus text color")
+
+# Guard against regressions to fixed, decorative hero text or dead navigation labels.
+home_text=(SRC/"1080i/Home.xml").read_text(encoding="utf-8")
+includes_text=(SRC/"1080i/Includes.xml").read_text(encoding="utf-8")
+movies_text=(SRC/"1080i/Movies.xml").read_text(encoding="utf-8")
+shows_text=(SRC/"1080i/TVShows.xml").read_text(encoding="utf-8")
+required_home=[
+    "Container(100).ListItem(0).Art(fanart)",
+    "Container(100).ListItem(0).Label",
+    "Container(100).ListItem(0).Plot",
+    "PlayMedia($INFO[Container(100).ListItem(0).FileNameAndPath])",
+    "videodb://recentlyaddedmovies/",
+    "videodb://inprogressmovies/",
+]
+for item in required_home:
+    require(item in home_text,f"Home is missing dynamic library feature: {item}")
+for path,text in (("Movies.xml",movies_text),("TVShows.xml",shows_text)):
+    require("Container(100).ListItem(0).Art(fanart)" in text,f"{path} has no dynamic hero artwork")
+    require("Container(100).ListItem(0).Plot" in text,f"{path} has no dynamic synopsis")
+    require("videodb://" in text,f"{path} has no Kodi library content path")
+for item in ("VideoLibrary.Search","ActivateWindow(FavouritesBrowser)","ActivateWindow(Profiles)","ActivateWindow(Games)"):
+    require(item in includes_text,f"Navigation action missing: {item}")
 
 xml_files=sorted(SRC.rglob("*.xml"))
 require(len(xml_files)>=10,"Source tree is missing XML windows")
@@ -102,6 +124,6 @@ feed_path=OMEGA/"addons.xml"
 feed=ET.parse(feed_path).getroot()
 entry=next((x for x in feed.findall("addon") if x.attrib.get("id")==ADDON_ID),None)
 require(entry is not None and entry.attrib.get("version")==version,"Visocinevs missing from Kodi feed")
-feed_md5=OMEGA/"addons.xml.md5"
+feed_md5=Path(str(feed_path)+".md5")
 require(feed_md5.is_file() and feed_md5.read_text().strip()==md5(feed_path),"Invalid feed MD5")
-print(f"Visocinevs {version} validated: {len(xml_files)} XML files, required fonts/colors, ZIP, art, feed and checksums")
+print(f"Visocinevs {version} validated: {len(xml_files)} XML files, dynamic screens, required fonts/colors, ZIP, art, feed and checksums")

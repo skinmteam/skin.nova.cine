@@ -1,12 +1,25 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <window id="11101">
-  <defaultcontrol>50</defaultcontrol>
+  <defaultcontrol>100</defaultcontrol>
   <controls>
-    <include>VisocinevsBackdrop</include><include>VisocinevsHeader</include>
-    <control type="label"><left>92</left><top>150</top><width>1100</width><height>72</height><label>SÉRIES</label><font>font56</font><textcolor>FFFFFFFF</textcolor></control>
-    <control type="label"><left>98</left><top>225</top><width>1200</width><height>38</height><label>HISTÓRIAS PARA MARATONAR</label><font>font18</font><textcolor>FF168CFF</textcolor></control>
-    <control type="panel" id="50"><left>82</left><top>290</top><width>1760</width><height>675</height><orientation>horizontal</orientation><itemlayout height="600" width="250"><include>VisocinevsCard</include></itemlayout><focusedlayout height="620" width="260"><include>VisocinevsCard</include></focusedlayout><content sortby="title" sortorder="ascending">videodb://tvshows/titles/</content></control>
-    <control type="button" id="900"><left>95</left><top>990</top><width>190</width><height>52</height><label>VOLTAR</label><font>font16</font><onup>50</onup><onclick>Back</onclick></control>
-    <control type="label"><left>310</left><top>997</top><width>900</width><height>36</height><label>$INFO[Container.NumItems] SÉRIES NA COLEÇÃO</label><font>font14</font><textcolor>FF9BBCEB</textcolor></control>
+    <include>VisocinevsBackdrop</include>
+    <include>VisocinevsFeatureArtwork</include>
+    <include>VisocinevsHeader</include>
+    <include>VisocinevsNavigation100</include>
+
+    <control type="label"><left>96</left><top>151</top><width>850</width><height>34</height><label>SÉRIES DA SUA BIBLIOTECA</label><font>font14</font><textcolor>FF168CFF</textcolor></control>
+    <control type="label"><left>92</left><top>192</top><width>900</width><height>82</height><label>$INFO[Container(100).ListItem(0).Label]</label><font>font56</font><textcolor>FFFFFFFF</textcolor><shadowcolor>DD000000</shadowcolor></control>
+    <control type="label"><left>98</left><top>281</top><width>940</width><height>35</height><label>$INFO[Container(100).ListItem(0).Year]   •   $INFO[Container(100).ListItem(0).Genre]   •   $INFO[Container(100).ListItem(0).Episode]</label><font>font16</font><textcolor>FFF1F5FB</textcolor></control>
+    <control type="textbox"><left>98</left><top>326</top><width>760</width><height>105</height><label>$INFO[Container(100).ListItem(0).Plot]</label><font>font18</font><textcolor>FFD7E1EF</textcolor></control>
+    <control type="button" id="30"><left>98</left><top>447</top><width>235</width><height>58</height><label>ABRIR SÉRIE</label><font>font18</font><textcolor>FF061326</textcolor><focusedcolor>FF061326</focusedcolor><texturefocus>white.png</texturefocus><texturenofocus colordiffuse="FFEAF3FF">white.png</texturenofocus><onright>31</onright><ondown>100</ondown><onclick>SetFocus(100);Action(Select)</onclick></control>
+    <control type="button" id="31"><left>346</left><top>447</top><width>275</width><height>58</height><label>MAIS INFORMAÇÕES</label><font>font16</font><textcolor>FFF4F8FF</textcolor><focusedcolor>FF061326</focusedcolor><texturefocus>white.png</texturefocus><texturenofocus colordiffuse="AA0B1728">white.png</texturenofocus><onleft>30</onleft><ondown>100</ondown><onclick>SetFocus(100);Action(Info)</onclick></control>
+
+    <control type="label"><left>94</left><top>602</top><width>1200</width><height>38</height><label>ESCOLHA UMA SÉRIE PARA CONTINUAR</label><font>font24</font><textcolor>FFFFFFFF</textcolor></control>
+    <control type="panel" id="100"><left>82</left><top>648</top><width>1760</width><height>382</height><orientation>horizontal</orientation><onup>30</onup>
+      <itemlayout height="350" width="230"><include>VisocinevsCard</include></itemlayout>
+      <focusedlayout height="360" width="240"><include>VisocinevsCard</include></focusedlayout>
+      <content sortby="title" sortorder="ascending">videodb://tvshows/titles/</content>
+    </control>
+    <control type="label"><left>95</left><top>1035</top><width>800</width><height>30</height><label>$INFO[Container(100).NumItems] SÉRIES DISPONÍVEIS</label><font>font14</font><textcolor>FF9BBCEB</textcolor></control>
   </controls>
 </window>

@@ -5,23 +5,54 @@
     <control type="image"><left>0</left><top>0</top><width>1920</width><height>1080</height><texture>special://skin/media/vignette.png</texture><aspectratio>scale</aspectratio></control>
   </include>
   <include name="VisocinevsHeader">
-    <control type="image"><left>0</left><top>0</top><width>1920</width><height>118</height><texture>white.png</texture><colordiffuse>DD050914</colordiffuse></control>
-    <control type="image"><left>54</left><top>20</top><width>76</width><height>76</height><texture>special://skin/icon.png</texture><aspectratio>keep</aspectratio></control>
-    <control type="label"><left>142</left><top>29</top><width>410</width><height>56</height><label>VISOCINEVS</label><font>font34</font><textcolor>FFF4F8FF</textcolor><shadowcolor>FF000000</shadowcolor></control>
-    <control type="label"><left>1540</left><top>35</top><width>300</width><height>42</height><label>$INFO[System.Date]</label><font>font16</font><textcolor>FF9BBCEB</textcolor><align>right</align></control>
+    <control type="image"><left>0</left><top>0</top><width>1920</width><height>118</height><texture>white.png</texture><colordiffuse>DE050914</colordiffuse></control>
+    <control type="label"><left>1510</left><top>29</top><width>250</width><height>42</height><label>VISOCINEVS</label><font>font24</font><textcolor>FF168CFF</textcolor><shadowcolor>FF000000</shadowcolor><align>right</align></control>
+    <control type="label"><left>1510</left><top>68</top><width>250</width><height>24</height><label>$INFO[System.Date]</label><font>font12</font><textcolor>FFB8C9DF</textcolor><align>right</align></control>
+    <control type="image"><left>1780</left><top>20</top><width>76</width><height>76</height><texture>special://skin/icon.png</texture><aspectratio>keep</aspectratio></control>
+  </include>
+  
+  <include name="VisocinevsNavigation100">
+    <control type="group">
+      <left>0</left><top>0</top><width>1920</width><height>118</height>
+      <control type="button" id="9000"><left>42</left><top>28</top><width>92</width><height>54</height><label>PERFIL</label><font>font14</font><textcolor>FFF1F5FB</textcolor><focusedcolor>FF061326</focusedcolor><texturefocus>white.png</texturefocus><texturenofocus colordiffuse="00000000">white.png</texturenofocus><onright>9001</onright><ondown>100</ondown><onclick>ActivateWindow(Profiles)</onclick></control>
+      <control type="button" id="9001"><left>138</left><top>28</top><width>112</width><height>54</height><label>BUSCAR</label><font>font14</font><textcolor>FFF1F5FB</textcolor><focusedcolor>FF061326</focusedcolor><texturefocus>white.png</texturefocus><texturenofocus colordiffuse="00000000">white.png</texturenofocus><onleft>9000</onleft><onright>9002</onright><ondown>100</ondown><onclick>VideoLibrary.Search</onclick></control>
+      <control type="button" id="9002"><left>288</left><top>28</top><width>126</width><height>54</height><label>INÍCIO</label><font>font14</font><textcolor>FFF1F5FB</textcolor><focusedcolor>FF061326</focusedcolor><texturefocus>white.png</texturefocus><texturenofocus colordiffuse="00000000">white.png</texturenofocus><onleft>9001</onleft><onright>9003</onright><ondown>100</ondown><onclick>ActivateWindow(Home)</onclick></control>
+      <control type="button" id="9003"><left>420</left><top>28</top><width>134</width><height>54</height><label>SÉRIES</label><font>font14</font><textcolor>FFF1F5FB</textcolor><focusedcolor>FF061326</focusedcolor><texturefocus>white.png</texturefocus><texturenofocus colordiffuse="00000000">white.png</texturenofocus><onleft>9002</onleft><onright>9004</onright><ondown>100</ondown><onclick>ActivateWindow(11101)</onclick></control>
+      <control type="button" id="9004"><left>560</left><top>28</top><width>136</width><height>54</height><label>FILMES</label><font>font14</font><textcolor>FFF1F5FB</textcolor><focusedcolor>FF061326</focusedcolor><texturefocus>white.png</texturefocus><texturenofocus colordiffuse="00000000">white.png</texturenofocus><onleft>9003</onleft><onright>9005</onright><ondown>100</ondown><onclick>ActivateWindow(11100)</onclick></control>
+      <control type="button" id="9005"><left>702</left><top>28</top><width>130</width><height>54</height><label>JOGOS</label><font>font14</font><textcolor>FFF1F5FB</textcolor><focusedcolor>FF061326</focusedcolor><texturefocus>white.png</texturefocus><texturenofocus colordiffuse="00000000">white.png</texturenofocus><onleft>9004</onleft><onright>9006</onright><ondown>100</ondown><onclick>ActivateWindow(Games)</onclick></control>
+      <control type="button" id="9006"><left>838</left><top>28</top><width>174</width><height>54</height><label>MINHA LISTA</label><font>font14</font><textcolor>FFF1F5FB</textcolor><focusedcolor>FF061326</focusedcolor><texturefocus>white.png</texturefocus><texturenofocus colordiffuse="00000000">white.png</texturenofocus><onleft>9005</onleft><onright>9007</onright><ondown>100</ondown><onclick>ActivateWindow(FavouritesBrowser)</onclick></control>
+      <control type="button" id="9007"><left>1018</left><top>28</top><width>146</width><height>54</height><label>ADD-ONS</label><font>font14</font><textcolor>FFF1F5FB</textcolor><focusedcolor>FF061326</focusedcolor><texturefocus>white.png</texturefocus><texturenofocus colordiffuse="00000000">white.png</texturenofocus><onleft>9006</onleft><onright>9008</onright><ondown>100</ondown><onclick>ActivateWindow(AddonBrowser)</onclick></control>
+      <control type="button" id="9008"><left>1170</left><top>28</top><width>162</width><height>54</height><label>AJUSTES</label><font>font14</font><textcolor>FFF1F5FB</textcolor><focusedcolor>FF061326</focusedcolor><texturefocus>white.png</texturefocus><texturenofocus colordiffuse="00000000">white.png</texturenofocus><onleft>9007</onleft><ondown>100</ondown><onclick>ActivateWindow(11102)</onclick></control>
+    </control>
+  </include>
+  
+  <include name="VisocinevsNavigation50">
+    <control type="group">
+      <left>0</left><top>0</top><width>1920</width><height>118</height>
+      <control type="button" id="9000"><left>42</left><top>28</top><width>92</width><height>54</height><label>PERFIL</label><font>font14</font><textcolor>FFF1F5FB</textcolor><focusedcolor>FF061326</focusedcolor><texturefocus>white.png</texturefocus><texturenofocus colordiffuse="00000000">white.png</texturenofocus><onright>9001</onright><ondown>50</ondown><onclick>ActivateWindow(Profiles)</onclick></control>
+      <control type="button" id="9001"><left>138</left><top>28</top><width>112</width><height>54</height><label>BUSCAR</label><font>font14</font><textcolor>FFF1F5FB</textcolor><focusedcolor>FF061326</focusedcolor><texturefocus>white.png</texturefocus><texturenofocus colordiffuse="00000000">white.png</texturenofocus><onleft>9000</onleft><onright>9002</onright><ondown>50</ondown><onclick>VideoLibrary.Search</onclick></control>
+      <control type="button" id="9002"><left>288</left><top>28</top><width>126</width><height>54</height><label>INÍCIO</label><font>font14</font><textcolor>FFF1F5FB</textcolor><focusedcolor>FF061326</focusedcolor><texturefocus>white.png</texturefocus><texturenofocus colordiffuse="00000000">white.png</texturenofocus><onleft>9001</onleft><onright>9003</onright><ondown>50</ondown><onclick>ActivateWindow(Home)</onclick></control>
+      <control type="button" id="9003"><left>420</left><top>28</top><width>134</width><height>54</height><label>SÉRIES</label><font>font14</font><textcolor>FFF1F5FB</textcolor><focusedcolor>FF061326</focusedcolor><texturefocus>white.png</texturefocus><texturenofocus colordiffuse="00000000">white.png</texturenofocus><onleft>9002</onleft><onright>9004</onright><ondown>50</ondown><onclick>ActivateWindow(11101)</onclick></control>
+      <control type="button" id="9004"><left>560</left><top>28</top><width>136</width><height>54</height><label>FILMES</label><font>font14</font><textcolor>FFF1F5FB</textcolor><focusedcolor>FF061326</focusedcolor><texturefocus>white.png</texturefocus><texturenofocus colordiffuse="00000000">white.png</texturenofocus><onleft>9003</onleft><onright>9005</onright><ondown>50</ondown><onclick>ActivateWindow(11100)</onclick></control>
+      <control type="button" id="9005"><left>702</left><top>28</top><width>130</width><height>54</height><label>JOGOS</label><font>font14</font><textcolor>FFF1F5FB</textcolor><focusedcolor>FF061326</focusedcolor><texturefocus>white.png</texturefocus><texturenofocus colordiffuse="00000000">white.png</texturenofocus><onleft>9004</onleft><onright>9006</onright><ondown>50</ondown><onclick>ActivateWindow(Games)</onclick></control>
+      <control type="button" id="9006"><left>838</left><top>28</top><width>174</width><height>54</height><label>MINHA LISTA</label><font>font14</font><textcolor>FFF1F5FB</textcolor><focusedcolor>FF061326</focusedcolor><texturefocus>white.png</texturefocus><texturenofocus colordiffuse="00000000">white.png</texturenofocus><onleft>9005</onleft><onright>9007</onright><ondown>50</ondown><onclick>ActivateWindow(FavouritesBrowser)</onclick></control>
+      <control type="button" id="9007"><left>1018</left><top>28</top><width>146</width><height>54</height><label>ADD-ONS</label><font>font14</font><textcolor>FFF1F5FB</textcolor><focusedcolor>FF061326</focusedcolor><texturefocus>white.png</texturefocus><texturenofocus colordiffuse="00000000">white.png</texturenofocus><onleft>9006</onleft><onright>9008</onright><ondown>50</ondown><onclick>ActivateWindow(AddonBrowser)</onclick></control>
+      <control type="button" id="9008"><left>1170</left><top>28</top><width>162</width><height>54</height><label>AJUSTES</label><font>font14</font><textcolor>FFF1F5FB</textcolor><focusedcolor>FF061326</focusedcolor><texturefocus>white.png</texturefocus><texturenofocus colordiffuse="00000000">white.png</texturenofocus><onleft>9007</onleft><ondown>50</ondown><onclick>ActivateWindow(11102)</onclick></control>
+    </control>
+  </include>
+  <include name="VisocinevsFeatureArtwork">
+    <control type="image"><left>0</left><top>112</top><width>1920</width><height>470</height><texture>$INFO[Container(100).ListItem(0).Art(fanart)]</texture><aspectratio>scale</aspectratio><fallback>special://skin/media/hero_art.jpg</fallback></control>
+    <control type="image"><left>0</left><top>112</top><width>1920</width><height>470</height><texture>special://skin/media/hero_fade.png</texture><aspectratio>scale</aspectratio></control>
   </include>
   <include name="VisocinevsCard">
-    <control type="image"><left>8</left><top>6</top><width>214</width><height>320</height><texture>$INFO[ListItem.Art(poster)]</texture><aspectratio>keep</aspectratio><fallback>special://skin/media/poster_fallback.jpg</fallback></control>
-    <control type="label"><left>8</left><top>332</top><width>214</width><height>44</height><label>$INFO[ListItem.Label]</label><font>font16</font><textcolor>FFF2F6FC</textcolor><align>left</align><wrap>true</wrap></control>
+    <control type="image"><left>6</left><top>5</top><width>206</width><height>292</height><texture>$INFO[ListItem.Art(poster)]</texture><aspectratio>keep</aspectratio><fallback>special://skin/media/poster_fallback.jpg</fallback></control>
+    <control type="label"><left>7</left><top>302</top><width>204</width><height>40</height><label>$INFO[ListItem.Label]</label><font>font14</font><textcolor>FFF2F6FC</textcolor><align>left</align><wrap>true</wrap></control>
   </include>
   <include name="VisocinevsWideCard">
-    <control type="image"><left>5</left><top>4</top><width>270</width><height>152</height><texture>$INFO[ListItem.Art(fanart)]</texture><aspectratio>scale</aspectratio><fallback>special://skin/media/background.png</fallback></control>
-    <control type="label"><left>8</left><top>120</top><width>260</width><height>32</height><label>$INFO[ListItem.Label]</label><font>font14</font><textcolor>FFFFFFFF</textcolor></control>
-  </include>
-  <include name="VisocinevsFocusGlow">
-    <control type="image"><left>0</left><top>0</top><width>100</width><height>100</height><texture>white.png</texture><colordiffuse>FF168CFF</colordiffuse><visible>Control.HasFocus(100)</visible></control>
+    <control type="image"><left>5</left><top>4</top><width>258</width><height>145</height><texture>$INFO[ListItem.Art(fanart)]</texture><aspectratio>scale</aspectratio><fallback>special://skin/media/background.png</fallback></control>
+    <control type="label"><left>8</left><top>112</top><width>248</width><height>34</height><label>$INFO[ListItem.Label]</label><font>font14</font><textcolor>FFFFFFFF</textcolor></control>
   </include>
   <include name="VisocinevsSectionTitle">
-    <control type="label"><left>0</left><top>0</top><width>1050</width><height>42</height><font>font24</font><textcolor>FFF7FAFF</textcolor><shadowcolor>AA000000</shadowcolor></control>
+    <control type="label"><left>92</left><top>0</top><width>1200</width><height>38</height><font>font24</font><textcolor>FFF7FAFF</textcolor><shadowcolor>AA000000</shadowcolor></control>
   </include>
 </includes>
