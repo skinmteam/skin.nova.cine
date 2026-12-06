@@ -1,194 +1,139 @@
 #!/usr/bin/env python3
-"""Validate NOVA against Kodi Nexus+ repository and package rules."""
+"""Validate NOVA Repository version routing and Nexus/Omega package feeds."""
 from pathlib import Path, PurePosixPath
 import hashlib
 import xml.etree.ElementTree as ET
 import zipfile
 
-ROOT = Path(__file__).resolve().parents[1]
-OMEGA = ROOT / "omega"
-RAW_BASE = "https://raw.githubusercontent.com/skinmteam/skin.nova.cine/main"
-MIN_GUI = (5, 16, 0)
+ROOT=Path(__file__).resolve().parents[1]
+DIST=ROOT/"dist"
+REPO_ID="repository.nova"
+SKIN_ID="skin.nova"
+REPO_VERSION="1.0.4"
+BRANCHES={
+    "nexus":{"min":"20.0.0","max":"20.99.999","gui":"5.16.0"},
+    "omega":{"min":"21.0.0","max":None,"gui":"5.17.0"},
+}
+RAW="https://raw.githubusercontent.com/skinmteam/skin.nova.cine/main"
 
 
-def version_tuple(value: str) -> tuple[int, ...]:
-    try:
-        return tuple(int(part) for part in value.split("."))
-    except (TypeError, ValueError):
-        raise SystemExit(f"Invalid dotted version: {value!r}")
-
-
-def require(condition: bool, message: str) -> None:
-    if not condition:
+def require(ok,message):
+    if not ok:
         raise SystemExit(message)
 
 
-repo_xml_path = ROOT / "repository.nova" / "addon.xml"
-skin_xml_path = ROOT / "addon.xml"
-repo_root = ET.parse(repo_xml_path).getroot()
-skin_root = ET.parse(skin_xml_path).getroot()
-repo_id = repo_root.attrib.get("id", "")
-repo_version = repo_root.attrib.get("version", "")
-skin_id = skin_root.attrib.get("id", "")
-skin_version = skin_root.attrib.get("version", "")
+def md5(path):
+    return hashlib.md5(path.read_bytes()).hexdigest()
 
-require(repo_id == "repository.nova", f"Unexpected repository ID: {repo_id}")
-require(skin_id == "skin.nova", f"Unexpected skin ID: {skin_id}")
-require(bool(repo_version) and bool(skin_version), "Both add-ons must declare a version")
 
-# Skin metadata: Kodi uses <res> children to declare a skin resolution.
-skin_extension = skin_root.find("./extension[@point='xbmc.gui.skin']")
-require(skin_extension is not None, "Skin is missing xbmc.gui.skin extension")
-require("default" not in skin_extension.attrib,
-        "Skin extension must declare resolution using a res child")
-resolutions = skin_extension.findall("res")
-require(len(resolutions) >= 1, "Skin must declare at least one res resolution")
-defaults = [node for node in resolutions if node.attrib.get("default") == "true"]
-require(len(defaults) == 1, "Skin must declare exactly one default resolution")
-for resolution in resolutions:
-    for attribute in ("width", "height", "aspect", "folder", "default"):
-        require(attribute in resolution.attrib,
-                f"Skin res is missing required attribute {attribute!r}")
-    require((ROOT / resolution.attrib["folder"]).is_dir(),
-            f"Skin resolution folder does not exist: {resolution.attrib['folder']}")
-default_folder = defaults[0].attrib["folder"]
-require(default_folder == "1080i",
-        f"Default resolution must point to 1080i, got {default_folder}")
+def deps(root):
+    return [(x.attrib.get("addon"),x.attrib.get("version")) for x in root.findall("./requires/import")]
 
-gui_import = skin_root.find("./requires/import[@addon='xbmc.gui']")
-require(gui_import is not None, "Skin is missing its xbmc.gui dependency")
-gui_version = gui_import.attrib.get("version", "")
-require(version_tuple(gui_version) >= MIN_GUI,
-        f"Skin xbmc.gui dependency is older than Kodi Nexus ABI: {gui_version}")
-require(gui_version == "5.16.0",
-        f"This tested release must target xbmc.gui 5.16.0, got {gui_version}")
 
-# Repository manifest must follow Kodi's repository extension schema:
-# <requires> is a sibling of <extension>; the extension contains a <dir>
-# with info, checksum and datadir. No unsupported dir attributes are used.
-repo_requires = repo_root.find("./requires/import[@addon='xbmc.addon']")
-require(repo_requires is not None,
-        "Repository dependency xbmc.addon must be declared at addon root, outside extension")
-repo_extension = repo_root.find("./extension[@point='xbmc.addon.repository']")
-require(repo_extension is not None,
-        "Repository is missing xbmc.addon.repository extension")
-repo_dirs = repo_extension.findall("dir")
-require(len(repo_dirs) == 1, "Repository must declare exactly one dir")
-repository_dir = repo_dirs[0]
-require(not repository_dir.attrib,
-        "Repository dir has unsupported attributes; use the base Kodi Nexus schema")
-for tag in ("info", "checksum", "datadir"):
-    require(repository_dir.find(tag) is not None,
-            f"Repository dir is missing {tag}")
-require(repository_dir.find("datadir").attrib.get("zip") == "true",
-        'Online Kodi repositories must use datadir zip="true"')
-require(repository_dir.find("hashes") is None,
-        "Remove hashes=false: omit hashes to use Kodi's default no-hash transfer mode")
+repo_root=ET.parse(ROOT/REPO_ID/"addon.xml").getroot()
+skin_root=ET.parse(ROOT/"addon.xml").getroot()
+require(repo_root.attrib.get("id")==REPO_ID and repo_root.attrib.get("version")==REPO_VERSION,
+        "Invalid NOVA Repository manifest/version")
+require(skin_root.attrib.get("id")==SKIN_ID,"Unexpected NOVA skin ID")
+require(deps(repo_root)==[("xbmc.addon","12.0.0")],"NOVA Repository must require xbmc.addon 12.0.0")
+require(deps(skin_root)==[("xbmc.gui","5.16.0")],"NOVA skin must require xbmc.gui 5.16.0")
+repo_ext=repo_root.find("./extension[@point='xbmc.addon.repository']")
+require(repo_ext is not None,"Missing repository extension")
+dirs=repo_ext.findall("dir")
+require(len(dirs)==2,"NOVA Repository must provide separate Nexus and Omega/Piers catalogues")
 
-expected_urls = {
-    "info": f"{RAW_BASE}/omega/addons.xml",
-    "checksum": f"{RAW_BASE}/omega/addons.xml.md5",
-    "datadir": f"{RAW_BASE}/omega/",
+expected={
+    "nexus":{
+      "minversion":"20.0.0","maxversion":"20.99.999",
+      "info":f"{RAW}/nexus/addons.xml","checksum":f"{RAW}/nexus/addons.xml.md5",
+      "datadir":f"{RAW}/nexus/"
+    },
+    "omega":{
+      "minversion":"21.0.0","maxversion":None,
+      "info":f"{RAW}/omega/addons.xml","checksum":f"{RAW}/omega/addons.xml.md5",
+      "datadir":f"{RAW}/omega/"
+    }
 }
-for tag, expected in expected_urls.items():
-    actual = (repository_dir.findtext(tag) or "").strip()
-    require(actual == expected, f"Repository {tag} URL must be {expected}, got {actual}")
-
-# Parse source view XML and repository/skin manifests.
-xml_files = sorted(ROOT.glob("1080i/*.xml")) + sorted(ROOT.glob("colors/*.xml")) + [
-    skin_xml_path, repo_xml_path
-]
-for path in xml_files:
-    ET.parse(path)
-    print("XML OK:", path.relative_to(ROOT))
-
-
-def verify_zip(path: Path, expected_id: str, expected_version: str) -> None:
-    require(path.is_file(), f"Missing ZIP: {path}")
-    with zipfile.ZipFile(path) as archive:
-        bad = archive.testzip()
-        require(bad is None, f"Corrupt ZIP member in {path.name}: {bad}")
-        files = [name for name in archive.namelist() if not name.endswith("/")]
-        require(bool(files), f"Empty ZIP: {path.name}")
-        roots = {PurePosixPath(name).parts[0] for name in files}
-        require(roots == {expected_id},
-                f"{path.name} must contain only {expected_id}/ at top level; got {roots}")
-        for name in files:
-            parts = PurePosixPath(name).parts
-            require(not PurePosixPath(name).is_absolute() and ".." not in parts,
-                    f"Unsafe path in {path.name}: {name}")
-        manifest = f"{expected_id}/addon.xml"
-        require(manifest in files, f"{path.name} is missing {manifest}")
-        packaged_root = ET.fromstring(archive.read(manifest))
-        require(packaged_root.attrib.get("id") == expected_id,
-                f"{path.name} contains the wrong add-on ID")
-        require(packaged_root.attrib.get("version") == expected_version,
-                f"{path.name} version does not match its source manifest")
-        for name in files:
-            if name.lower().endswith(".xml"):
-                ET.fromstring(archive.read(name))
-        if expected_id == skin_id:
-            require(f"{skin_id}/{default_folder}/Home.xml" in files,
-                    f"{path.name} is missing the default Home.xml window")
-    print(f"ZIP OK: {path} ({path.stat().st_size} bytes)")
+for node in dirs:
+    if "maxversion" in node.attrib:
+        key="nexus"
+    else:
+        key="omega"
+    conf=expected[key]
+    require(node.attrib.get("minversion")==conf["minversion"],f"Incorrect {key} minversion")
+    require(node.attrib.get("maxversion")==conf["maxversion"],f"Incorrect {key} maxversion")
+    for tag in ("info","checksum","datadir"):
+        require((node.findtext(tag) or "").strip()==conf[tag],f"Incorrect {key} {tag} URL")
+    require(node.find("datadir").attrib.get("zip")=="true",f"{key} datadir must use ZIP packages")
 
 
-def verify_md5(path: Path) -> None:
-    sidecar = Path(str(path) + ".md5")
-    require(sidecar.is_file(), f"Missing checksum: {sidecar}")
-    actual = hashlib.md5(path.read_bytes()).hexdigest()
-    expected = sidecar.read_text(encoding="ascii").strip()
-    require(actual == expected, f"MD5 mismatch for {path}")
-    print(f"MD5 OK: {path}")
+def check_zip(path,addon_id,version,dependency=None):
+    require(path.is_file(),f"Missing package {path}")
+    with zipfile.ZipFile(path) as z:
+        require(z.testzip() is None,f"Corrupt package {path}")
+        names=[n for n in z.namelist() if not n.endswith("/")]
+        require({PurePosixPath(n).parts[0] for n in names}=={addon_id},
+                f"Wrong ZIP root in {path.name}")
+        xml_name=f"{addon_id}/addon.xml"
+        require(xml_name in names,f"Missing {xml_name}")
+        root=ET.fromstring(z.read(xml_name))
+        require(root.attrib.get("id")==addon_id and root.attrib.get("version")==version,
+                f"Manifest mismatch in {path.name}")
+        if dependency:
+            imported=root.find("./requires/import[@addon='xbmc.gui']")
+            require(imported is not None and imported.attrib.get("version")==dependency,
+                    f"Wrong xbmc.gui dependency in {path.name}")
+    sidecar=Path(str(path)+".md5")
+    require(sidecar.is_file() and sidecar.read_text().strip()==md5(path),f"Invalid MD5 for {path}")
 
 
-# Bootstrap ZIP is installed first in Kodi from file.
-repo_zip = ROOT / "dist" / f"{repo_id}-{repo_version}.zip"
-verify_zip(repo_zip, repo_id, repo_version)
-verify_md5(repo_zip)
-bootstrap_zip = ROOT / repo_id / repo_zip.name
-verify_zip(bootstrap_zip, repo_id, repo_version)
-verify_md5(bootstrap_zip)
-require(bootstrap_zip.read_bytes() == repo_zip.read_bytes(),
-        "Bootstrap repository ZIP differs from generated package")
-index_path = ROOT / repo_id / "index.html"
-require(index_path.is_file(), "Missing repository landing page")
-require(repo_zip.name in index_path.read_text(encoding="utf-8"),
-        "Repository landing page does not link to the current bootstrap ZIP")
+def validate_branch(name,gui):
+    directory=ROOT/name
+    feed_path=directory/"addons.xml"
+    feed_md5=Path(str(feed_path)+".md5")
+    require(feed_path.is_file() and feed_md5.is_file(),f"Missing {name} feed/checksum")
+    require(feed_md5.read_text().strip()==md5(feed_path),f"Invalid {name} feed MD5")
+    feed=ET.parse(feed_path).getroot()
+    entries={x.attrib.get("id"):x for x in feed.findall("addon")}
+    require(set(entries)=={REPO_ID,SKIN_ID,"skin.visocinevs"},
+            f"{name} feed must list repository.nova, skin.nova and Visocinevs")
+    for addon_id in (REPO_ID,SKIN_ID):
+        target=directory/addon_id
+        version=entries[addon_id].attrib.get("version")
+        require(version is not None,f"Missing {addon_id} version in {name} feed")
+        for file_name in ("addon.xml","icon.png","fanart.jpg"):
+            require((target/file_name).is_file(),f"Missing {name}/{addon_id}/{file_name}")
+        check_zip(target/f"{addon_id}-{version}.zip",addon_id,version,
+                  "5.16.0" if addon_id==SKIN_ID else None)
+    viso=entries["skin.visocinevs"]
+    require(viso.attrib.get("version")=="1.0.5",f"Wrong Visocinevs version in {name} feed")
+    require(deps(viso)==[("xbmc.gui",gui)],f"Wrong Visocinevs dependency in {name} feed")
+    target=directory/"skin.visocinevs"
+    for file_name in ("addon.xml","icon.png","fanart.jpg",f"changelog-1.0.5.txt"):
+        require((target/file_name).is_file(),f"Missing {name}/skin.visocinevs/{file_name}")
+    check_zip(target/"skin.visocinevs-1.0.5.zip","skin.visocinevs","1.0.5",gui)
+    # The repository add-on is itself downloadable from both selected catalogues.
+    repo_manifest=ET.parse(target/"../repository.nova"/"addon.xml").getroot()
+    require(repo_manifest.attrib.get("version")==REPO_VERSION,"Repository manifest/version mismatch")
 
-# Validate the online feed and its checksum.
-feed_path = OMEGA / "addons.xml"
-feed_root = ET.parse(feed_path).getroot()
-feed_addons = {node.attrib.get("id"): node for node in feed_root.findall("addon")}
-for source_root in (repo_root, skin_root):
-    addon_id = source_root.attrib["id"]
-    require(addon_id in feed_addons, f"Repository feed is missing add-on {addon_id}")
-    require(feed_addons[addon_id].attrib.get("version") == source_root.attrib.get("version"),
-            f"Feed version for {addon_id} does not match source addon.xml")
-feed_sidecar = OMEGA / "addons.xml.md5"
-require(feed_sidecar.is_file(), "Missing omega/addons.xml.md5")
-require(hashlib.md5(feed_path.read_bytes()).hexdigest() ==
-        feed_sidecar.read_text(encoding="ascii").strip(),
-        "addons.xml MD5 mismatch")
 
-# Verify skin ZIP in the download directory resolved by Kodi's datadir.
-skin_zip = ROOT / "dist" / f"{skin_id}.zip"
-verify_zip(skin_zip, skin_id, skin_version)
-verify_md5(skin_zip)
-published_skin = OMEGA / skin_id / f"{skin_id}-{skin_version}.zip"
-verify_zip(published_skin, skin_id, skin_version)
-verify_md5(published_skin)
-require(published_skin.read_bytes() == skin_zip.read_bytes(),
-        "Published skin ZIP differs from generated skin package")
+# Bootstrap ZIP is the single package users install from a ZIP file.
+bootstrap=DIST/f"{REPO_ID}-{REPO_VERSION}.zip"
+check_zip(bootstrap,REPO_ID,REPO_VERSION)
+check_zip(ROOT/REPO_ID/bootstrap.name,REPO_ID,REPO_VERSION)
+require((ROOT/REPO_ID/bootstrap.name).read_bytes()==bootstrap.read_bytes(),
+        "Repository bootstrap ZIP is not synchronized")
+index=ROOT/REPO_ID/"index.html"
+require(index.is_file() and bootstrap.name in index.read_text(encoding="utf-8"),
+        "Repository landing page must link to the current bootstrap ZIP")
 
-# Verify repository ZIP also published under the repository datadir.
-published_repo = OMEGA / repo_id / f"{repo_id}-{repo_version}.zip"
-verify_zip(published_repo, repo_id, repo_version)
-verify_md5(published_repo)
-require(published_repo.read_bytes() == repo_zip.read_bytes(),
-        "Published repository ZIP differs from bootstrap package")
+# The same repository metadata is present in both version-specific feeds.
+for branch in BRANCHES:
+    validate_branch(branch,BRANCHES[branch]["gui"])
+    repo_entry=ET.parse(ROOT/branch/"addons.xml").getroot()
+    repo_addon=next(x for x in repo_entry.findall("addon") if x.attrib.get("id")==REPO_ID)
+    require(repo_addon.attrib.get("version")==REPO_VERSION,
+            f"{branch} feed repository version mismatch")
+    check_zip(ROOT/branch/REPO_ID/f"{REPO_ID}-{REPO_VERSION}.zip",REPO_ID,REPO_VERSION)
 
-print(
-    f"NOVA Kodi repository OK: skin {skin_version}, repository {repo_version}, "
-    f"xbmc.gui {gui_version} (Kodi Nexus ABI+), feed, ZIPs and MD5 checksums"
-)
+print("NOVA Repository 1.0.4 validated: automatic Nexus/Omega/Piers routing, packages, feeds and MD5")

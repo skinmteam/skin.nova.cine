@@ -8,7 +8,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: kodi-skins-build-v4
+  group: kodi-skins-build-v5
   cancel-in-progress: true
 jobs:
   build:
@@ -22,38 +22,48 @@ jobs:
         run: python -m pip install --disable-pip-version-check Pillow kodi-addon-checker
       - name: Generate NOVA skin package
         run: python tools/build_package.py
-      - name: Generate Visocinevs skin package and artwork
+      - name: Generate Visocinevs packages for Nexus, Omega and Piers
         run: python tools/build_visocinevs_package.py
-      - name: Run official Kodi add-on checker on installable packages
+      - name: Prepare checker packages
         run: |
           rm -rf .kodi-check
-          mkdir -p .kodi-check/skin .kodi-check/visocinevs .kodi-check/repository.nova
+          mkdir -p .kodi-check/skin .kodi-check/visocinevs-nexus .kodi-check/visocinevs-omega .kodi-check/repository.nova
           unzip -q dist/skin.nova.zip -d .kodi-check/skin
-          unzip -q dist/skin.visocinevs.zip -d .kodi-check/visocinevs
+          unzip -q dist/nexus/skin.visocinevs.zip -d .kodi-check/visocinevs-nexus
+          unzip -q dist/skin.visocinevs.zip -d .kodi-check/visocinevs-omega
           cp repository.nova/addon.xml icon.png fanart.jpg .kodi-check/repository.nova/
+      - name: Run official Kodi add-on checker for Nexus ABI
+        run: |
+          python tools/run_kodi_addon_checker.py --branch nexus --skip-dependency-checks \
+            .kodi-check/skin/skin.nova \
+            .kodi-check/visocinevs-nexus/skin.visocinevs \
+            .kodi-check/repository.nova
+      - name: Run official Kodi add-on checker for Omega/Piers ABI
+        run: |
           python tools/run_kodi_addon_checker.py --branch omega --skip-dependency-checks \
             .kodi-check/skin/skin.nova \
-            .kodi-check/visocinevs/skin.visocinevs \
+            .kodi-check/visocinevs-omega/skin.visocinevs \
             .kodi-check/repository.nova
       - name: Build GitHub-hosted repository feed and bootstrap ZIP
         run: python tools/build_repository.py
-      - name: Publish Visocinevs in the Kodi repository feed
+      - name: Publish Visocinevs ABI-matched packages and Nexus feed
         run: python tools/publish_visocinevs.py
-      - name: Validate NOVA and repository packages
+      - name: Validate NOVA Repository and Nexus/Omega feeds
         run: python tools/validate_skin.py
-      - name: Validate Visocinevs XML, ZIP, feed and checksums
+      - name: Validate Visocinevs manifests, dependencies, packages and checksums
         run: python tools/validate_visocinevs.py
-      - name: Commit downloadable ZIP packages and online feed
+      - name: Commit downloadable ZIP packages and versioned online feeds
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add addon.xml repository.nova/*.zip repository.nova/*.md5 repository.nova/index.html \
-            icon.png fanart.jpg media/ dist/*.zip dist/*.md5 omega/ changelog.txt \
-            visocinevs/ tools/build_visocinevs_package.py tools/publish_visocinevs.py \
-            tools/validate_visocinevs.py .github/workflows/build-zip.yml README.md
+            icon.png fanart.jpg media/ dist/*.zip dist/*.md5 dist/nexus/*.zip dist/nexus/*.md5 \
+            nexus/ omega/ changelog.txt visocinevs/ tools/build_visocinevs_package.py \
+            tools/publish_visocinevs.py tools/validate_visocinevs.py tools/validate_skin.py \
+            .github/workflows/build-zip.yml README.md
           if git diff --cached --quiet; then
             echo "No generated package changes."
           else
-            git commit -m "build: publish validated NOVA and Visocinevs skins"
+            git commit -m "build: publish Kodi-version-matched dependency feeds and skins"
             git push
           fi
